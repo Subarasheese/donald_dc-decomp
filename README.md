@@ -1,4 +1,4 @@
-# Disney's Donald Duck: Goin' Quackers decomp
+# donald_dc-decomp
 
 ![decomp progress](badges/progress.svg?p=100.0&b=100.0&a=72&s=0)
 
