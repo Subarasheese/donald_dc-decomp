@@ -1,0 +1,77 @@
+struct oA0_int { char p[0xA0]; int v; };
+int FUN_8c017f2c(int, int, int, int, int);
+int FUN_8c01acee(int, int);
+int FUN_8c043a08(int, int, int, int);
+int FUN_8c054be6(int);
+int FUN_8c06481e(int);
+int FUN_8c064860(int, int);
+int FUN_8c08daac(int, int);
+int FUN_8c08f578(int a4, int a5, int a6);
+
+int FUN_8c08f578(int a4, int a5, int a6)
+{
+    int stk[6];
+    int t28;
+
+    register int R1;
+    register int R2;
+    register int R3;
+    register int R5;
+    register int R7;
+    register int T_;
+    register int v0_0;
+    register int v0_1;
+    register int v0_2;
+    register int v0_3;
+    register int v0_4;
+    register int v0_5;
+    v0_4 = a4;
+    v0_1 = a6;
+    *(unsigned int *)(((int)stk + 4)) = v0_4;
+    v0_2 = FUN_8c08daac((*(int *)(((*(int *)((v0_1 + 0x4))) + 0x0))), (*(int *)(((int)stk + 4))));
+    v0_3 = *(signed char *)((v0_2 + 0x4));
+    v0_0 = ((unsigned char)v0_3);
+    v0_2 = (v0_2);
+    v0_1 = (v0_1);
+    if (((unsigned char)v0_3 == 0)) goto L_8C08F5E0;
+    if ((v0_0 == 2)) goto L_8C08F674;
+    if ((v0_0 == 3)) goto L_8C08F5FA;
+    L_8C08F674:;
+    return v0_0;
+    L_8C08F5FA:;
+    v0_2 = *(int *)((v0_2 + 0x0));
+    v0_3 = (v0_2);
+    v0_4 = ((unsigned char)v0_2);
+    if (((int)(unsigned char)v0_2 < (int)0x6)) goto L_8C08F674;
+    if (((int)v0_4 > (int)0xD)) goto L_8C08F674;
+    v0_5 = (((struct oA0_int *)((*(int *)(((*(int *)((v0_1 + 0x4))) + 0x0)))))->v);
+    v0_4 = *(short *)(((*(int *)(((int)stk + 4))) + 0x4));
+    v0_0 = (v0_4);
+    v0_2 = (v0_5);
+    v0_4 = (v0_4);
+    if ((v0_5 == 0)) goto L_8C08F62C;
+    v0_4 = ((*(int *)(((((((unsigned short)v0_4 << 2) + (unsigned short)v0_4) << 2) + v0_2) + 0x0))));
+    L_8C08F62E:;
+    if ((v0_4 == 0)) goto L_8C08F674;
+    t28 = FUN_8c06481e(v0_1);
+    v0_2 = (t28);
+    if (((0x2 & t28) != 0)) goto L_8C08F658;
+    FUN_8c064860(v0_1, (0x2 | v0_2));
+    FUN_8c054be6(v0_1);
+    FUN_8c064860(v0_1, v0_2);
+    L_8C08F658:;
+    FUN_8c01acee((*(int *)((v0_4 + 0x24))), (((int)stk + 4) + 0x4));
+    v0_0 = ((FUN_8c043a08((*(int *)(((*(int *)((v0_1 + 0x4))) + 0x0))), (0xFA + v0_3), 0x1, (((int)stk + 4) + 0x4))));
+    goto L_8C08F674;
+    L_8C08F62C:;
+    v0_4 = (0x0);
+    goto L_8C08F62E;
+    L_8C08F5E0:;
+    v0_0 = *(int *)((v0_2 + 0x0));
+    *(unsigned int *)(((int)stk + 20)) = v0_0;
+    v0_0 = v0_0;
+    *(int *)((int)stk + 0) = v0_0;
+    v0_0 = ((FUN_8c017f2c(v0_1, (*(int *)0x8C305DB4), 0x0, 0x0, v0_0)));
+    goto L_8C08F674;
+}
+

@@ -1,0 +1,74 @@
+struct o0_int { int v; };
+struct o0_uint { unsigned int v; };
+struct o10_uint { char p[0x10]; unsigned int v; };
+struct o4_uint { char p[0x4]; unsigned int v; };
+struct o8_int { char p[0x8]; int v; };
+struct o8_uint { char p[0x8]; unsigned int v; };
+struct oC_int { char p[0xC]; int v; };
+struct oC_uint { char p[0xC]; unsigned int v; };
+int FUN_8c018c40(int, int);
+int FUN_8c018c96(int, int);
+int FUN_8c01f344(void);
+int FUN_8c01f540(int);
+int FUN_8c01f59e(int, int);
+int FUN_8c020c08(int, int, int);
+int FUN_8c05d4c0(void);
+
+int FUN_8c05d4c0(void)
+{
+    int stk[13];
+    register int t2;
+    register int t3;
+    register int t6;
+    register int t12;
+
+    FUN_8c01f540(0x3);
+    FUN_8c020c08(((int)stk + 0), 0x0, 0x34);
+    *(unsigned int *)(((int)stk + 0)) = 0x8C05CF60;
+    *(unsigned int *)(((int)stk + 4)) = 0x8C05CF84;
+    *(unsigned int *)(((int)stk + 8)) = 0x8C05CFA8;
+    *(unsigned int *)(((int)stk + 12)) = 0x8C05CFCC;
+    *(unsigned int *)(((int)stk + 16)) = 0x8C05D016;
+    *(unsigned int *)(((int)stk + 20)) = 0x8C05D060;
+    *(unsigned int *)(((int)stk + 24)) = 0x8C05D0E2;
+    *(unsigned int *)(((int)stk + 28)) = 0x8C05D0E6;
+    *(unsigned int *)(((int)stk + 32)) = 0x8C05D1E8;
+    *(unsigned int *)(((int)stk + 36)) = 0x8C05D2C8;
+    t2 = FUN_8c01f344();
+    (((struct oC_uint *)0x8C305DB4)->v) = t2;
+    t3 = FUN_8c01f59e(((int)stk + 0), t2);
+    (((struct o0_uint *)0x8C305DB4)->v) = t3;
+    FUN_8c018c40(t3, 0x8C05D33E);
+    FUN_8c020c08(((int)stk + 0), 0x0, 0x34);
+    *(unsigned int *)(((int)stk + 0)) = 0x8C05D3B6;
+    *(unsigned int *)(((int)stk + 4)) = 0x8C05D3BA;
+    *(unsigned int *)(((int)stk + 8)) = 0x8C05D400;
+    *(unsigned int *)(((int)stk + 12)) = 0x8C05D404;
+    *(unsigned int *)(((int)stk + 16)) = 0x8C05D408;
+    *(unsigned int *)(((int)stk + 20)) = 0x8C05D40C;
+    *(unsigned int *)(((int)stk + 24)) = 0x8C05D410;
+    *(unsigned int *)(((int)stk + 28)) = 0x8C05D414;
+    *(unsigned int *)(((int)stk + 32)) = 0x8C05D45C;
+    *(unsigned int *)(((int)stk + 36)) = 0x8C05D460;
+    t6 = FUN_8c01f344();
+    (((struct o10_uint *)0x8C305DB4)->v) = t6;
+    (((struct o8_uint *)0x8C305DB4)->v) = (FUN_8c01f59e(((int)stk + 0), t6));
+    FUN_8c018c40(((((struct o8_int *)0x8C305DB4)->v)), 0x8C05D464);
+    FUN_8c020c08(((int)stk + 0), 0x0, 0x34);
+    *(unsigned int *)(((int)stk + 0)) = 0x8C05D3B6;
+    *(unsigned int *)(((int)stk + 4)) = 0x8C05D3BA;
+    *(unsigned int *)(((int)stk + 8)) = 0x8C05D400;
+    *(unsigned int *)(((int)stk + 12)) = 0x8C05D404;
+    *(unsigned int *)(((int)stk + 16)) = 0x8C05D408;
+    *(unsigned int *)(((int)stk + 20)) = 0x8C05D40C;
+    *(unsigned int *)(((int)stk + 24)) = 0x8C05D410;
+    *(unsigned int *)(((int)stk + 28)) = 0x8C05D414;
+    *(unsigned int *)(((int)stk + 32)) = 0x8C05D45C;
+    *(unsigned int *)(((int)stk + 36)) = 0x8C05D460;
+    t12 = FUN_8c01f59e(((int)stk + 0), ((((struct oC_int *)0x8C305DB4)->v)));
+    (((struct o4_uint *)0x8C305DB4)->v) = t12;
+    FUN_8c018c40(t12, 0x8C05D474);
+    FUN_8c018c96(((((struct o0_int *)0x8C305DB4)->v)), 0x8C05F3EC);
+    return (FUN_8c020c08(0x8C305DC8, 0x0, 0x28));
+}
+

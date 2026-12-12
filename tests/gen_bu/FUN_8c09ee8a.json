@@ -1,0 +1,31 @@
+{
+ "dev": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  },
+  {
+   "about": "Streamed cue forwards its parameters and cue pointer",
+   "poke": {
+    "0DFFFF00": "0000900c",
+    "0C900028": "01000000"
+   },
+   "regs": {
+    "r4": "0C910000",
+    "r5": "0C920000",
+    "r6": "8C09D25E",
+    "r7": "0000000A"
+   },
+   "calls": [
+    {"r0": "00000001"},
+    {"r0": "0C930000"}
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "rescue: empty case",
+   "regs": {}
+  }
+ ]
+}

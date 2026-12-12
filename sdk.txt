@@ -1,0 +1,3 @@
+# Katana SDK / compiler runtime code (not the game's); the repo's tools/progress.py reports it apart.
+# Same R9 SDK as Rayman 2; block starts at the two 8-byte stubs before _INITSCT (as in rayman).
+range 8c0d4d68 8c128760 SDK libraries and C runtime

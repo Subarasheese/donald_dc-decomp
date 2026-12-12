@@ -1,0 +1,15 @@
+int FUN_8c0e5a4a(int a4, int a5, int a6, int a7);
+
+int FUN_8c0e5a4a(int a4, int a5, int a6, int a7)
+{
+    register int t0;
+    register int t2;
+
+    t0 = *(int *)0x8C11F4C8;
+    if (t0 == 0) {
+        return 0xFFFFFFF5;
+    }
+    t2 = ((int (*)(int, int, int, int))((*(int *)((t0 + 0x20)))))(a4, a5, a6, a7);
+    return t2;
+}
+

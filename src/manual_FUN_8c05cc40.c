@@ -1,0 +1,76 @@
+int FUN_8c05cb20(int, int, int);
+int FUN_8c092214(int, int);
+int FUN_8c05cc40(int a4, int a5);
+
+int FUN_8c05cc40(int a4, int a5)
+{
+    int stk[2];
+
+    register int R2;
+    register int R3;
+    register int R6;
+    register int T_;
+    register int v0_0;
+    register int v0_1;
+    register int v0_2;
+    register int v0_3;
+    register int v0_4;
+    register int v0_5;
+    register int v0_6;
+    register int v0_7;
+    v0_5 = a4;
+    v0_6 = a5;
+    *(unsigned char *)(((int)stk + 0)) = v0_6;
+    *(unsigned char *)(((int)stk + 4)) = 0x0;
+    v0_3 = *(int *)((v0_5 + 0x4));
+    v0_0 = (0x0);
+    v0_1 = (v0_3);
+    v0_2 = (v0_5);
+    if (((*(short *)((v0_3 + 0x0))) != 0xFFFFF017)) goto L_8C06E62A;
+    v0_6 = (*(short *)(((v0_1 + 0x8) + 0x0)));
+    v0_5 = (0xF);
+    v0_3 = (0x1);
+    v0_1 = ((v0_1 + 0x10));
+    v0_4 = (0xA);
+    v0_6 = v0_6;
+    if ((0x1 == 0)) goto L_8C06E5A8;
+    v0_7 = (short)(FUN_8c092214(v0_6, (*(int *)0x8C0CF7E8))) == 0x7FFE;
+    if (v0_7) goto L_8C06E5A8;
+    L_8C06E58A:;
+    v0_7 = (unsigned int)(v0_4 + 0x1) > (unsigned int)v0_5;
+    v0_4 = ((v0_4 + 0x1));
+    if (v0_7) goto L_8C06E62A;
+    v0_7 = (short)(FUN_8c092214(v0_6, (*(int *)((((v0_4 - 10) << 2) + 0x8C0CF7E8))))) != 0x7FFE;
+    if (v0_7) goto L_8C06E58A;
+    L_8C06E5A8:;
+    if (((unsigned int)v0_4 > (unsigned int)v0_5)) goto L_8C06E62A;
+    v0_5 = FUN_8c05cb20(0xFFFFF017, v0_6, (*(short *)((((v0_4 << 2) << 1) + 0x8C0CF904))));
+    v0_7 = *(signed char *)(((int)stk + 0));
+    v0_5 = (v0_5);
+    v0_6 = ((unsigned char)v0_7);
+    if (((unsigned char)v0_7 != 0)) goto L_8C06E5CA;
+    v0_0 = (v0_3);
+    L_8C06E616:;
+    if (((unsigned char)v0_0 == 0)) goto L_8C06E62A;
+    *(unsigned short *)((v0_1 + 0x0)) = (*(short *)((((v0_4 << 2) << 1) + 0x8C0CF904)));
+    *(unsigned char *)(((int)stk + 4)) = v0_3;
+    v0_4 = (((v0_4 << 2) << 1));
+    L_8C06E62A:;
+    return (*(signed char *)(((int)stk + 4)));
+    L_8C06E5CA:;
+    v0_7 = (v0_6);
+    if ((v0_6 != 2)) goto L_8C06E600;
+    if ((v0_5 == 0)) goto L_8C06E5D8;
+    if ((v0_5 != v0_2)) goto L_8C06E616;
+    L_8C06E5D8:;
+    v0_0 = (v0_3);
+    goto L_8C06E616;
+    L_8C06E600:;
+    if ((v0_7 != 1)) goto L_8C06E616;
+    v0_0 = (v0_3);
+    if ((v0_5 == 0)) goto L_8C06E616;
+    if ((v0_5 == v0_2)) goto L_8C06E616;
+    *(unsigned short *)((((*(int *)((v0_5 + 0x4))) + 0x10) + 0x0)) = (*(short *)((v0_1 + 0x0)));
+    goto L_8C06E616;
+}
+

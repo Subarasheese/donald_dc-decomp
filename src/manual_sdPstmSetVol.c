@@ -1,0 +1,44 @@
+struct o0_uint { unsigned int v; };
+struct o4_uchar { char p[0x4]; unsigned char v; };
+struct o5_uchar { char p[0x5]; unsigned char v; };
+struct o6_uchar { char p[0x6]; unsigned char v; };
+struct o7_uchar { char p[0x7]; unsigned char v; };
+struct o9_uchar { char p[0x9]; unsigned char v; };
+struct oA_uchar { char p[0xA]; unsigned char v; };
+struct oB_uchar { char p[0xB]; unsigned char v; };
+int FUN_8c0e4588(int, int);
+int sdSetHostCmd(int, int, int, int);
+int sdPstmSetVol(int a4, int a5, int a6, int a7);
+
+int sdPstmSetVol(int a4, int a5, int a6, int a7)
+{
+    register int t16;
+    register int t1;
+
+    t16 = 0xD000001;
+    if ((*(int *)0x8C11F45C) != 0) {
+        t16 = 0x7000103;
+        if (a4 == 0) {
+        } else {
+            t1 = *(signed char *)((a4 + 0x1));
+            (((struct o0_uint *)0x8C3679E4)->v) = 0x25;
+            (((struct o4_uchar *)0x8C3679E4)->v) = ((*(signed char *)(((0x3 & (signed char)a5) + 0x8C1202E4))) | t1);
+            if (((signed char)a5 == 0) || ((signed char)a5 == -1)) {
+                (((struct o5_uchar *)0x8C3679E4)->v) = ((signed char)a6 + 0x80);
+                (((struct o6_uchar *)0x8C3679E4)->v) = a7;
+                (((struct o7_uchar *)0x8C3679E4)->v) = ((int)a7 >> 8);
+            }
+            if (((signed char)a5 == 1) || ((signed char)a5 == -1)) {
+                (((struct o9_uchar *)0x8C3679E4)->v) = ((signed char)a6 + 0x80);
+                (((struct oA_uchar *)0x8C3679E4)->v) = a7;
+                (((struct oB_uchar *)0x8C3679E4)->v) = ((int)a7 >> 8);
+            }
+            t16 = (sdSetHostCmd(0x8C3679E4, a7, ((signed char)a6 + 0x80), a7));
+        }
+    }
+    if (t16 != 0) {
+        FUN_8c0e4588(0x8C0FE148, t16);
+    }
+    return t16;
+}
+

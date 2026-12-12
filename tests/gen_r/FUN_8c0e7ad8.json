@@ -1,0 +1,25 @@
+{
+ "dev": [
+  {
+   "about": "rescue: flips 8C0E7B00",
+   "regs": {},
+   "calls": [
+    {},
+    {
+     "r0": "00000001"
+    }
+   ]
+  }
+ ],
+ "holdout": [
+  {
+   "about": "rescue: flips 8C0E7AFA",
+   "regs": {},
+   "calls": [
+    {
+     "r0": "00000001"
+    }
+   ]
+  }
+ ]
+}
