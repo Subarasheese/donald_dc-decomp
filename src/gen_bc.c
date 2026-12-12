@@ -625,8 +625,8 @@ int FUN_8c0e6464(int a4)
     v0_1 = (((struct o90_int *)(v0_0))->v);
     *(unsigned int *)(((int)stk + 0)) = v0_1;
     v0_1 = ((int (*)(int, int, int, int, int, int, int, int, int, int, int))((*(int *)(((*(int *)((v0_1 + 0x0))) + 0x20)))))(v0_1, 0x1, (((int)stk + 0) + 0xC), R7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
-    v0_1 = (int)(*(int *)(((int)stk + 4))) <= (int)(*(int *)0x8C11F4D0);
     v0_6 = ((FUN_8c0e5dee(v0_0, (((int)stk + 0) + 0x8), (((int)stk + 0) + 0x4))));
+    v0_1 = (int)(*(int *)(((int)stk + 4))) <= (int)(*(int *)0x8C11F4D0);
     if (v0_1) goto L_8C0E65BC;
     v0_1 = (((struct o90_int *)(v0_0))->v);
     *(unsigned int *)(((int)stk + 0)) = v0_1;

@@ -14,7 +14,7 @@ int FUN_8c063c40(int, int);
 int FUN_8c064b7e(int);
 int FUN_8c076c00(int, int, int, int, int, int, int, int, int);
 int FUN_8c07de4a(void);
-int FUN_8c083b80(int, int);
+int fn_SetActorPositionAndSector(int, int);
 int FUN_8c083bc0(int, int, int);
 int FUN_8c08f9b8(int, int);
 int FUN_8c098860(int);
@@ -258,7 +258,7 @@ int FUN_8c0533c0(int a4, int a5)
                     *(float *)(((int)stk + 20)) = (1.0f + 1.0f);
                     *(float *)(((int)stk + 24)) = (1.0f + 1.0f);
                     FUN_8c014eaa((((int)stk + 0) + 0x10), t51, (((int)stk + 0) + 0x10), 0x0, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
-                    FUN_8c083b80(((((struct o8_int *)0x8C157FA4)->v)), (((int)stk + 0) + 0x10));
+                    fn_SetActorPositionAndSector(((((struct o8_int *)0x8C157FA4)->v)), (((int)stk + 0) + 0x10));
                     *(float *)(((int)stk + 4)) = 0.0f;
                     *(float *)(((int)stk + 8)) = 0.0f;
                     *(float *)(((int)stk + 12)) = 1.0f;

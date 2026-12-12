@@ -164,7 +164,7 @@ int FUN_8c03ec98(int a4, int a5, int a6, int a7, int a8);
 int FUN_8c0753b8(int a4);
 int FUN_8c086830(int a4, int a5, float f4);
 int FUN_8c09d8a0(int a4, int a5, int a6, int a7);
-void gdFsReqRdPio(int a4, int a5, int a6);
+int gdFsReqRdPio(int a4, int a5, int a6);
 
 int FUN_8c0ae83a(int a4)
 {
@@ -1464,7 +1464,7 @@ int FUN_8c09d8a0(int a4, int a5, int a6, int a7)
     return t16;
 }
 
-void gdFsReqRdPio(int a4, int a5, int a6)
+int gdFsReqRdPio(int a4, int a5, int a6)
 {
     int t0;
     register int t1;
@@ -1472,7 +1472,10 @@ void gdFsReqRdPio(int a4, int a5, int a6)
     register int t3;
     register int t4;
 
-    if ((a4 != 0) && (t0 = (((struct o4C_short *)(a4))->v), t0 != 0)) {
+    if ((a4 == 0) || (t0 = (((struct o4C_short *)(a4))->v), t0 == 0)) {
+        return -10;
+    }
+    {
         if ((*(int *)(((*(int *)((a4 + 0x0))) + 0x1C))) == 0) {
             t0 = *(int *)((a4 + 0x14));
             t1 = *(int *)((a4 + 0x8));
@@ -1502,7 +1505,7 @@ void gdFsReqRdPio(int a4, int a5, int a6)
                         (((struct o50_ushort *)(a4))->v) = 0x1;
                     }
                     _builtin_set_imask(((unsigned int)(((t2 & 0xF) << 2) << 2) >> 4));
-                    
+                    return (t4 != 0) ? t3 : 0;
                 }
             } else {
                 *(unsigned int *)((a4 + 0x18)) = 0x0;
@@ -1510,4 +1513,5 @@ void gdFsReqRdPio(int a4, int a5, int a6)
             }
         }
     }
+    return 0;
 }

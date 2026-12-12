@@ -51,7 +51,7 @@ int FUN_8c01acee(int, int);
 int FUN_8c020624(int);
 int FUN_8c020730(int);
 int FUN_8c04cbee(void);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c05a86a(void);
 int FUN_8c05ab1c(int, int);
 int FUN_8c05be80(int, int, int, int);
@@ -331,7 +331,7 @@ int FUN_8c05ffa0(int a4)
     *(unsigned int *)(((int)stk + 4)) = (*(int *)(((*(int *)((t122 + 0x1C))) + 0x24)));
     FUN_8c01acee((*(int *)(((*(int *)(((int)stk + 8))) + 0x20))), (((int)stk + 0) + 0xC));
     FUN_8c014eaa((((int)stk + 0) + 0xC), (*(int *)(((int)stk + 4))), (((int)stk + 0) + 0xC));
-    FUN_8c055a5c((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))), (((int)stk + 0) + 0xC));
+    fn_vSectInfoInitForSingleCharacter((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))), (((int)stk + 0) + 0xC));
     t133 = *(int *)((a4 + 0x4));
     (((struct o25_uchar *)(t133))->v) = ((*(signed char *)((t133 + 0x25))) | 0x2);
     t135 = *(int *)((a4 + 0x4));

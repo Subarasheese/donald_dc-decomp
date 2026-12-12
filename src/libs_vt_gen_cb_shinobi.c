@@ -317,11 +317,11 @@ int gdFsGetDirInfoG(int a4, int a5)
     int t2;
     int t4;
 
-    t2 = gdFsSearchName(a4, (*(int *)(((*(int *)0x8C20C204) + 0x10))), 0x0);
+    t2 = gdFsSearchName(a4, (*(int *)(((*(int *)0x8C11F434) + 0x10))), 0x0);
     if (t2 == 0) {
         return 0xFFFFFFF8;
     }
-    t4 = *(int *)(((*(int *)0x8C20C204) + 0x10));
+    t4 = *(int *)(((*(int *)0x8C11F434) + 0x10));
     *(unsigned int *)((a5 + 0x0)) = ((*(int *)((((t4 + 0x10) + ((t2 - 1) * 0x2C)) + 0x0))) + 0x96);
     *(unsigned int *)((a5 + 0x4)) = (*(int *)((((t4 + 0x10) + ((t2 - 1) * 0x2C)) + 0x4)));
     *(unsigned char *)((a5 + 0x8)) = (*(signed char *)((((t4 + 0x10) + ((t2 - 1) * 0x2C)) + 0x8)));

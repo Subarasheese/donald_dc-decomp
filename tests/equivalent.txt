@@ -441,7 +441,6 @@ FUN_8c03c1aa
 FUN_8c03c480
 FUN_8c03c5a8
 FUN_8c03c720
-FUN_8c03c958
 FUN_8c03cb1c
 FUN_8c03cc80
 FUN_8c03cd82
@@ -449,7 +448,6 @@ FUN_8c03cefc
 FUN_8c03cfba
 FUN_8c03d028
 FUN_8c03d196
-FUN_8c03d6f2
 FUN_8c03d9a0
 FUN_8c03dd40
 FUN_8c03dd76
@@ -751,7 +749,6 @@ FUN_8c0558e0
 FUN_8c0558e6
 FUN_8c055a18
 FUN_8c055a40
-FUN_8c055a5c
 FUN_8c055af2
 FUN_8c055b10
 FUN_8c055b8a
@@ -1197,11 +1194,7 @@ FUN_8c06cd5a
 FUN_8c06d3f4
 FUN_8c06d460
 FUN_8c06d468
-FUN_8c06d4ca
 FUN_8c06d4d0
-FUN_8c06d4d4
-FUN_8c06d4de
-FUN_8c06d4e8
 FUN_8c06d4f8
 FUN_8c06d522
 FUN_8c06d58e
@@ -1602,7 +1595,6 @@ FUN_8c0830b6
 FUN_8c0830f4
 FUN_8c0831d8
 FUN_8c08358a
-FUN_8c083b80
 FUN_8c083bc0
 FUN_8c083cc0
 FUN_8c083d60
@@ -1913,7 +1905,6 @@ FUN_8c097ee2
 FUN_8c098540
 FUN_8c098620
 FUN_8c098740
-FUN_8c09878c
 FUN_8c098860
 FUN_8c098900
 FUN_8c09899c
@@ -3759,11 +3750,18 @@ fmMngReadSctAllData
 fmMngSctRefresh
 fmMngWrite
 fmcalccrc
+fn_SetActorMechanicsPosition
+fn_SetActorPositionAndSector
 fn_bIntelligenceEngine
+fn_bIsActionDown
+fn_bIsActionJustPressed
+fn_bIsActionJustReleased
+fn_bIsActionUp
 fn_hSearchAnElementInList
 fn_h_BrainRealAlloc
 fn_p_cSimulateAllocDsgMemBuffer
 fn_p_stEvalConstantVector
+fn_p_stGetActorMechanics
 fn_p_stGetMyAbsolutePosition
 fn_p_stGetPersoAbsolutePosition
 fn_p_stGetTableAction
@@ -3800,6 +3798,8 @@ fn_vMSSoundFree
 fn_vReinitAIComport
 fn_vReinitAIWithFlags
 fn_vReinitDesignerVariablesWithFlags
+fn_vSectInfoInitForSingleCharacter
+fn_vSetProcedureActionReturn
 fn_vUnuseAllRulesFromSchedule
 fn_vUnuseAllRulesWhichHaveGreaterNumRule
 fn_vUnuseCurrentActionTableEntry

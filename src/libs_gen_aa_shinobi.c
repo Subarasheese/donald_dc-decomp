@@ -85,7 +85,7 @@ int FUN_8c04d6a4(void);
 int FUN_8c04dbc8(int);
 int FUN_8c04f700(void);
 int FUN_8c054f34(int, int);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c055c1a(int);
 int FUN_8c058a76(int, int, int);
 int FUN_8c0592c0(int, int, int, int);

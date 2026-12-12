@@ -51,8 +51,9 @@ def build(name,ret,passthru=False):
             if off>=0: up=max(up,off//4+1)
         for e,n in getattr(c,'spans',[]):       # a block copy covers n bytes from its address
             m=re.search(AT,e)
-            if m and at(m)>=0: up=max(up,(at(m)+n-1)//4+1)
+            if m: up=max(up,(at(m)+n-1)//4+1)
         if up:
+            up=max(up,max(ip,default=7)-7)
             up=min(up,64)        # up to 64 words: a structure passed by value can be large; only the words the code reads (padded to four, a callee that
                                  # read three declared a phantom fourth parameter and its callers were compared on the caller's own local there: sprPutAtAlpha)
             if not [n for n in c.iuse if n<8]:      # only the stack is read: no register argument at all, so the words are one structure passed by value (r4-r7 as parameters would be compared at every caller)

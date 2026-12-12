@@ -53,7 +53,7 @@ int FUN_8c020730(int);
 int FUN_8c020758(int);
 int FUN_8c020778(void);
 int FUN_8c020c08(int, int, int);
-int FUN_8c03c958(int);
+int fn_p_stGetActorMechanics(int);
 int FUN_8c0503d6(void);
 int FUN_8c0578e0(void);
 int FUN_8c0580f8(int);
@@ -631,7 +631,7 @@ int FUN_8c0355c4(int a4, int a5)
     if (t1 != 0xEB) {
         if (t1 != 0xEC) {
         } else {
-            t8 = FUN_8c03c958((*(int *)(((int)stk + 0))));
+            t8 = fn_p_stGetActorMechanics((*(int *)(((int)stk + 0))));
             if (t8 != 0) {
                 *(unsigned int *)((t8 + 0x4)) = 0x0;
             }

@@ -191,7 +191,11 @@ class Plan:
         struct = any(isinstance(k, tuple) for _, k in self.cs + self.ds)
         typed = any(isinstance(k, tuple) and not STK.match(re.sub(r'^const\s+', '', ty.strip()))
                     for (_, k), ty in zip(self.cs, self.decl[1]))
-        return sret or (struct and (cl != dl or typed))
+        # stack words the definition takes and the declaration does not list: the caller stored them in its frame
+        # (frame_words), where the console's callee reads them
+        missing = any(isinstance(l, tuple) for l, _ in self.ds[len(self.cs):]) and \
+            [l for l, _ in self.cs] == [l for l, _ in self.ds[:len(self.cs)]]
+        return sret or (struct and (cl != dl or typed)) or missing
 
 
 def call_args(text, start):
@@ -227,10 +231,10 @@ def rewrite_call(plan, args, pre=None, ret_var=None, extra=None):
     if len(args) != len(plan.cs):
         return None
     at = {}
-    if ret_var is not None:
-        at[('s', 0)] = ('i', '(int)&%s' % ret_var)
     for loc, (k, expr) in (extra or {}).items():
         at[loc] = (k, expr)
+    if ret_var is not None:
+        at[('s', 0)] = ('i', '(int)&%s' % ret_var)
     for idx, ((loc, k), a) in enumerate(zip(plan.cs, args)):
         a = a.strip()
         if isinstance(k, tuple):
@@ -271,6 +275,29 @@ def rewrite_call(plan, args, pre=None, ret_var=None, extra=None):
 
 _DEFS = None
 _TMP = __import__('itertools').count(1)
+
+
+def frame_words(text, at, plan):
+    """the callee's stack words the call does not pass, read from the caller's frame: the lifted C keeps the SH-4 stack
+    below the call as its array stk (stk[0] is r15 at the jsr), and stores the outgoing stack words there before a call
+    whose declaration lists only r4-r7. On the console the callee reads them from that memory; on the host the frame is
+    an ordinary local, so each word is passed from it. Only the words the array holds; none without one"""
+    head = None
+    for head in re.finditer(r'(?m)^[A-Za-z_][^\n;]*\)\n\{', text[:at]):
+        pass
+    if head is None:
+        return None
+    m = re.search(r'(?m)^\s*int stk\[(\d+)\];', text[head.end():at])
+    if not m:
+        return None
+    n = int(m.group(1))
+    words = set()
+    for loc, k in plan.ds:
+        if isinstance(k, tuple):
+            words.update(loc[1] + w for w in range(k[1]))
+        elif loc[0] == 's':
+            words.add(loc[1])
+    return {('s', w): ('i', '*(int *)((int)stk + %d)' % (4 * w)) for w in words if w < n}
 
 
 def abi_text(text, fname):
@@ -318,7 +345,7 @@ def abi_text(text, fname):
                     and any(loc == ('s', 0) for loc, kk in plan.ds if isinstance(kk, tuple)):
                 counter[0] += 1
                 ret_var = '__port_ret%d' % counter[0]       # the callee's stack word 0 is inside a structure of words
-            r = rewrite_call(plan, args, pre, ret_var)
+            r = rewrite_call(plan, args, pre, ret_var, frame_words(s, m.start(), plan))
             if r is None:
                 out += s[i:m.start()] + m.group(1) + '(' + ','.join(args) + ')'
                 i = end
@@ -433,7 +460,9 @@ def cast_text(text):
             name = m.group(3)
             types = param_types(m.group(2))
             args, end = call_args(s, m.end() - 1)
-            if args is None or name not in _DEFS or types is None:
+            # sprintf is variadic: the game's definition (int, Stk3) sees three words, the call can pass more; the native
+            # build sends it to the host's sprintf with every word the cast lists
+            if args is None or name not in _DEFS or types is None or name == 'sprintf':
                 out += s[i:m.end()]
                 i = m.end()
                 continue

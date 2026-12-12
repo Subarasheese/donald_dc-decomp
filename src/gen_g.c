@@ -1690,14 +1690,14 @@ void FUN_8c0ec448(int a4, int a5, int a6)
 int FUN_8c0eca8c(int a4)
 {
     int stk[10];
-    register int t1;
     register int t2;
     register int t3;
     register int t15;
 
     *(unsigned int *)(((int)stk + 8)) = ((0x9F0 + a4) + 0x1C);
     if (((((struct oBC_int *)((0x9F0 + a4)))->v)) == 0) {
-        t1 = ((int (*)(int, int))(FUN_8c07ae48))((0x9F0 + a4), ((0x9F0 + a4) + 0x6C));
+        /* SHC's block move (FUN_8c07ae48: r0 bytes from r2 to r1), 28 bytes */
+        { struct mv7 { int w[7]; }; *(struct mv7 *)(((int)stk + 12)) = *(struct mv7 *)(((0x9F0 + a4) + 0x70)); }
         t2 = FUN_8c0ec614(a4, 0x3);
         if (t2 == 0) {
             t3 = FUN_8c0ec720(a4, 0x3);
@@ -1706,7 +1706,8 @@ int FUN_8c0eca8c(int a4)
             }
         }
         FUN_8c0ee828((((int)stk + 0) + 0xC), ((int)stk + 0), (((int)stk + 0) + 0x4));
-        t15 = ((int (*)(void))(FUN_8c07ae48))();
+        { struct mv7 { int w[7]; }; *(struct mv7 *)(((0xBC + (0x9F0 + a4)) + 0x4)) = *(struct mv7 *)(((int)stk + 12)); }
+        t15 = *(int *)(((int)stk + 16));     /* r0 as the block move leaves it: the second word it copied */
         *(unsigned int *)(((0xBC + (0x9F0 + a4)) + 0x20)) = ((*(int *)(((int)stk + 0))) - (*(int *)(((*(int *)(((int)stk + 8))) + 0x20))));
         *(unsigned int *)(((0xBC + (0x9F0 + a4)) + 0x24)) = (*(int *)(((int)stk + 4)));
         (((struct oBC_uint *)((0x9F0 + a4)))->v) = 0x1;

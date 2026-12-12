@@ -122,7 +122,7 @@ int kmytex_TXalloc(int a4, int a5, int a6, int a7);
 int gdFsStopRd(int a4, int a5, int a6, int a7);
 int FUN_8c0638e0(int a4, int a5);
 int FUN_8c05d8c0(int a4, int a5);
-void gdFsReqRd32(int a4, int a5, int a6);
+int gdFsReqRd32(int a4, int a5, int a6);
 int FUN_8c118c3c(int a4, int a5, int a6);
 int FUN_8c09a28a(int a4, int a5);
 void FUN_8c06ab48(int a4);
@@ -1133,7 +1133,7 @@ int FUN_8c05d8c0(int a4, int a5)
     return a5;
 }
 
-void gdFsReqRd32(int a4, int a5, int a6)
+int gdFsReqRd32(int a4, int a5, int a6)
 {
     int t0;
     register int t1;
@@ -1141,9 +1141,13 @@ void gdFsReqRd32(int a4, int a5, int a6)
     register int t3;
     register int t4;
 
-    if ((a4 != 0) && (t0 = (((struct o4C_short *)(a4))->v), t0 != 0)) {
+    if ((a4 == 0) || (t0 = (((struct o4C_short *)(a4))->v), t0 == 0)) {
+        return -10;
+    }
+    {
         if ((*(int *)(((*(int *)((a4 + 0x0))) + 0x1C))) == 0) {
             if ((0x1F & a6) != 0) {
+                return -14;
             } else {
                 t0 = *(int *)((a4 + 0x14));
                 t1 = *(int *)((a4 + 0x8));
@@ -1176,12 +1180,13 @@ void gdFsReqRd32(int a4, int a5, int a6)
                             (((struct o50_ushort *)(a4))->v) = 0x1;
                         }
                         _builtin_set_imask(((unsigned int)(((t2 & 0xF) << 2) << 2) >> 4));
-                        
+                        return (t4 != 0) ? t3 : 0;
                     }
                 }
             }
         }
     }
+    return 0;
 }
 
 int FUN_8c118c3c(int a4, int a5, int a6)

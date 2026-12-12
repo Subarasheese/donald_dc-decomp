@@ -270,7 +270,7 @@ int FUN_8c046e38(void);
 int FUN_8c054720(int a4, int a5, int a6, int a7);
 int FUN_8c064868(int a4);
 int FUN_8c06cc20(int a4, int a5);
-int FUN_8c06d4e8(int a4);
+int fn_bIsActionUp(int a4);
 float FUN_8c07042a(int a4, int a5);
 int FUN_8c070c36(int a4);
 int FUN_8c070c84(int a4);
@@ -465,9 +465,9 @@ int FUN_8c05eb40(int a4, int a5, float f4);
 int FUN_8c0621d2(void);
 int FUN_8c062fbe(int a4);
 int FUN_8c06a86c(int a4, int a5);
-int FUN_8c06d4ca(int a4);
-int FUN_8c06d4d4(int a4);
-int FUN_8c06d4de(int a4);
+int fn_bIsActionJustPressed(int a4);
+int fn_bIsActionDown(int a4);
+int fn_bIsActionJustReleased(int a4);
 int FUN_8c06d4f8(int a4);
 int FUN_8c06d614(int a4);
 int FUN_8c06e3ea(int a4);
@@ -605,7 +605,7 @@ void FUN_8c1198b0(void);
 int FUN_8c015dd0(int a4);
 void FUN_8c016320(int a4);
 void FUN_8c0204a0(int a4);
-void FUN_8c03d6f2(int a4);
+void fn_vSetProcedureActionReturn(int a4);
 int FUN_8c043a5c(void);
 int FUN_8c043a62(void);
 void FUN_8c04807a(int a4);
@@ -1189,7 +1189,7 @@ int FUN_8c06cc20(int a4, int a5)
     return 0x8C0CF620;
 }
 
-int FUN_8c06d4e8(int a4)
+int fn_bIsActionUp(int a4)
 {
     if ((int)(*(int *)((a4 + 0x10))) < 0) {
         return 0x1;
@@ -2465,17 +2465,17 @@ int FUN_8c06a86c(int a4, int a5)
     return (*(short *)(((*(int *)((a4 + 0x10))) + ((short)a5 << 1))));
 }
 
-int FUN_8c06d4ca(int a4)
+int fn_bIsActionJustPressed(int a4)
 {
     return ((((*(int *)((a4 + 0x10))) == 1)) ? 1 : 0);
 }
 
-int FUN_8c06d4d4(int a4)
+int fn_bIsActionDown(int a4)
 {
     return ((((int)(*(int *)((a4 + 0x10))) > 0)) ? 1 : 0);
 }
 
-int FUN_8c06d4de(int a4)
+int fn_bIsActionJustReleased(int a4)
 {
     return ((((*(int *)((a4 + 0x10))) == -1)) ? 1 : 0);
 }
@@ -3265,7 +3265,7 @@ void FUN_8c0204a0(int a4)
     *(unsigned char *)0x8C0CCC30 = a4;
 }
 
-void FUN_8c03d6f2(int a4)
+void fn_vSetProcedureActionReturn(int a4)
 {
     *(unsigned char *)0x8C0CDDAC = a4;
 }

@@ -56,7 +56,7 @@ int FUN_8c04d5b6(void);
 int FUN_8c053798(void);
 int FUN_8c0537b2(void);
 int FUN_8c0543c0(int);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c056720(int);
 int FUN_8c056742(int);
 int FUN_8c0574d0(void);
@@ -895,7 +895,7 @@ int FUN_8c0641e0(int a4, int a5, int a6, int a7)
     v0_2 = (((struct o80_int *)((*(int *)((v0_1 + 0x0)))))->v);
     *(unsigned int *)(((int)stk + 24)) = v0_2;
     FUN_8c01acee(v0_2, (((int)stk + 24) + 0x4));
-    FUN_8c055a5c((*(int *)(((*(int *)((v0_1 + 0x4))) + 0xC))), (((int)stk + 24) + 0x4));
+    fn_vSectInfoInitForSingleCharacter((*(int *)(((*(int *)((v0_1 + 0x4))) + 0xC))), (((int)stk + 24) + 0x4));
     goto L_8C06452C;
     L_8C064496:;
     v0_3 = (((*(signed char *)((v0_2 + v0_6))) & 0xFD));
@@ -935,7 +935,7 @@ int FUN_8c0641e0(int a4, int a5, int a6, int a7)
     v0_2 = (((struct o80_int *)((*(int *)((v0_1 + 0x0)))))->v);
     *(unsigned int *)(((int)stk + 24)) = v0_2;
     FUN_8c01acee(v0_2, (((int)stk + 24) + 0x4));
-    FUN_8c055a5c((*(int *)(((*(int *)((v0_1 + 0x4))) + 0xC))), (((int)stk + 24) + 0x4));
+    fn_vSectInfoInitForSingleCharacter((*(int *)(((*(int *)((v0_1 + 0x4))) + 0xC))), (((int)stk + 24) + 0x4));
     goto L_8C06452C;
     L_8C064320:;
     v0_2 = (unsigned char)(FUN_8c044260(v0_1)) == 0;
@@ -949,7 +949,7 @@ int FUN_8c0641e0(int a4, int a5, int a6, int a7)
     v0_2 = (((struct o80_int *)((*(int *)((v0_1 + 0x0)))))->v);
     *(unsigned int *)(((int)stk + 24)) = v0_2;
     FUN_8c01acee(v0_2, (((int)stk + 24) + 0x4));
-    FUN_8c055a5c((*(int *)(((*(int *)((v0_1 + 0x4))) + 0xC))), (((int)stk + 24) + 0x4));
+    fn_vSectInfoInitForSingleCharacter((*(int *)(((*(int *)((v0_1 + 0x4))) + 0xC))), (((int)stk + 24) + 0x4));
     goto L_8C06452C;
 }
 

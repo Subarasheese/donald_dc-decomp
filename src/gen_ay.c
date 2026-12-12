@@ -93,7 +93,7 @@ int FUN_8c020624(int);
 int FUN_8c020730(int);
 int FUN_8c020758(int);
 int FUN_8c020778(void);
-int FUN_8c03d6f2(int);
+int fn_vSetProcedureActionReturn(int);
 int FUN_8c052800(int);
 int FUN_8c052d3e(int, int, int, int, int, int, int, int, int, int);
 int FUN_8c0533c0(int, int);
@@ -1503,7 +1503,7 @@ int FUN_8c05cda0(int a4)
         }
         if ((*(int *)0x8C0C3E0C) != 0) {
             FUN_8c052800(0x2);
-            t65 = (FUN_8c03d6f2(0x3));
+            t65 = (fn_vSetProcedureActionReturn(0x3));
         } else {
             t14 = (((struct o0_int *)0x8C0CEE5C)->v);
             if (t14 == 1) {

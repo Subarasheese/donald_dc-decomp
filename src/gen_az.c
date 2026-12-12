@@ -2,6 +2,7 @@
    to the game or library function at the address, with the arguments in r4-r7 and fr4-fr11 as set. */
 
 typedef struct { int w[2]; } Stk2;
+typedef struct { int w[3]; } Stk3;
 struct o0_float { float v; };
 struct o0_short { short v; };
 struct o0_uchar { unsigned char v; };
@@ -72,7 +73,7 @@ int FUN_8c020730(int);
 int FUN_8c020c08(int, int, int);
 int FUN_8c0215c0(int, int, int, int, float, float, float);
 int FUN_8c036e62(int, int, int);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c05e8c0(int);
 int FUN_8c05eb26(int);
 int FUN_8c063a62(int, int, int, int, int, int, int);
@@ -156,7 +157,7 @@ int FUN_8c052d3e(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a1
 int FUN_8c1023fc(int a4, int a5, int a6, int a7);
 int FUN_8c0d55b4(int a4, int a5, int a6);
 int FUN_8c052bde(int a4, int a5);
-int FUN_8c110580(int a4, Stk2 s);
+int FUN_8c110580(int a4, Stk3 s);
 
 int FUN_8c0af0a4(int a4, int a5, int a6, int a7, int a8)
 {
@@ -768,7 +769,7 @@ int FUN_8c063740(int a4, int a5)
         }
         if ((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))) != 0) {
             t60 = *(int *)((a4 + 0x0));
-            FUN_8c055a5c((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))), (t60 + 0x70));
+            fn_vSectInfoInitForSingleCharacter((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))), (t60 + 0x70));
             return FUN_8c07042a(((*(int *)((a4 + 0x20))) + 0x8), (t60 + 0x70));
         }
         return t24;
@@ -776,7 +777,7 @@ int FUN_8c063740(int a4, int a5)
     *(unsigned int *)(((*(int *)((a4 + 0x20))) + 0x0)) = 0x0;
     if ((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))) != 0) {
         t68 = *(int *)((a4 + 0x0));
-        FUN_8c055a5c((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))), (t68 + 0x70));
+        fn_vSectInfoInitForSingleCharacter((*(int *)(((*(int *)((a4 + 0x4))) + 0xC))), (t68 + 0x70));
         return FUN_8c07042a(((*(int *)((a4 + 0x20))) + 0x8), (t68 + 0x70));
     }
     return t24;
@@ -1745,7 +1746,7 @@ int FUN_8c052bde(int a4, int a5)
     goto L_8C052D3A;
 }
 
-int FUN_8c110580(int a4, Stk2 s)
+int FUN_8c110580(int a4, Stk3 s)
 {
     int stk[19];
 
@@ -1764,6 +1765,7 @@ int FUN_8c110580(int a4, Stk2 s)
     register int v0_7;
     stk[9] = s.w[0];
     stk[10] = s.w[1];
+    stk[11] = s.w[2];   /* the second channel's, when there are two (the arguments are variable: the count, then one per channel) */
     v0_4 = a4;
     v0_0 = (v0_4);
     if (((*(int *)0x8C11F45C) != 0)) goto L_8C1105A0;

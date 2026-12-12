@@ -245,7 +245,7 @@ int FUN_8c111236(int a4);
 int FUN_8c114934(int a4, int a5);
 int FUN_8c114800(void);
 int syG2DmaResume(int a4);
-int FUN_8c03c958(int a4);
+int fn_p_stGetActorMechanics(int a4);
 int FUN_8c051318(int a4);
 int FUN_8c054aac(int a4, int a5, int a6, int a7, float f4);
 int FUN_8c04fb9e(int a4);
@@ -831,7 +831,7 @@ int syG2DmaResume(int a4)
     return 0x0;
 }
 
-int FUN_8c03c958(int a4)
+int fn_p_stGetActorMechanics(int a4)
 {
     register int t1;
     register int t2;

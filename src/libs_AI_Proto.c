@@ -110,6 +110,8 @@ int fn_ulGetMindCloneSize(int p_stMind)
 }
 
 
+int FUN_8c07ff44(int);
+
 int AI_fn_vInsertDsgVarInSAI(int p_stMind)
 {
     register int t14;
@@ -145,13 +147,13 @@ int AI_fn_vInsertDsgVarInSAI(int p_stMind)
                 t26 = *(short *)((((*(int *)(((*(int *)(((*(int *)(((*(int *)((p_stMind + 0xC))) + 0x0))) + 0x0))) + 0x4))) + (((unsigned char)t19 << 2) << 2)) + 0x8));
                 if ((unsigned short)t26 != 0) {
                     t17 = (*(int *)((p_stMind + 0xC)));
-                    t16 = 0x8C0707E4;
+                    t16 = 0x8C07FF44;
                     t21 = (*(int *)((t17 + 0x8)));
                     t31 = *(int *)(((*(int *)(((*(int *)((t17 + 0x0))) + 0x0))) + 0x4));
                     t20 = (*(int *)(((t31 + (((unsigned char)t19 << 2) << 2)) + 0x4)));
                     t21 = (t21 + (*(int *)(((t31 + (((unsigned char)t19 << 2) << 2)) + 0x0))));
                     t17 = t20;
-                    t34 = FUN_8c0707e4(t17);
+                    t34 = FUN_8c07ff44(t17);
                     if (t34 == 41) {
                         t18 = (*(int *)((t21 + 0x0)));
                         t20 = 0x0;

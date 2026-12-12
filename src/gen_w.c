@@ -78,7 +78,7 @@ int FUN_8c03b1e8(int, int, int);
 int FUN_8c03b206(int, int, int, int);
 int FUN_8c03b224(int, int, int, int);
 int FUN_8c03b23e(int, int, int, int);
-int FUN_8c03d6f2(int);
+int fn_vSetProcedureActionReturn(int);
 int FUN_8c043a68(int, int, int);
 int FUN_8c050f86(int);
 int FUN_8c052800(int);
@@ -1268,7 +1268,7 @@ void AI_v_InternalChangeComportProcedure(int a4, int a5, int a6)
         t1 = fn_ucChangeComportIntell(a4, a5);
         if (((unsigned char)t1 != 0) && (t2 = *(signed char *)(((int)stk + 0)), t2 == 0)) {
             *(unsigned int *)0x8C0CD930 = 0x0;
-            FUN_8c03d6f2(0x8);
+            fn_vSetProcedureActionReturn(0x8);
     return;
         }
         return;
@@ -2602,8 +2602,8 @@ int FUN_8c0d8af8(void)
     register int t1;
 
     if (((((struct o0_int *)0x8C11F2D8)->v)) != 0) {
-        t0 = *(int *)0x8C11F274;
         t1 = (FUN_8c0e675c());
+        t0 = *(int *)0x8C11F274;
         if (t0 == 0) {
             (((struct o4_uint *)0x8C11F2D8)->v) = 0x1;
             FUN_8c0e4994();

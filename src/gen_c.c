@@ -116,7 +116,7 @@ int FUN_8c020730(int);
 int FUN_8c020758(int);
 int FUN_8c020c08(int, int, int);
 int FUN_8c03382e(int, int);
-int FUN_8c03c958(int);
+int fn_p_stGetActorMechanics(int);
 int FUN_8c03ec98(int, int, int, int, int);
 int FUN_8c0459d8(void);
 int FUN_8c045ad8(void);
@@ -128,7 +128,7 @@ int FUN_8c058100(int);
 int FUN_8c05bdca(int);
 extern int FUN_8c0604ee();
 int FUN_8c062980(int, int);
-int FUN_8c06d4ca(int);
+int fn_bIsActionJustPressed(int);
 int FUN_8c06d626(void);
 int FUN_8c06da40(int);
 float FUN_8c07029c(int, int);
@@ -772,7 +772,7 @@ int FUN_8c083bc0(int a4, int a5, int a6)
     t0 = *(int *)((a4 + 0x4));
     t1 = *(int *)((t0 + 0x8));
     *(volatile int *)(((0x10 + t0) + 0x0));
-    t3 = FUN_8c03c958(a4);
+    t3 = fn_p_stGetActorMechanics(a4);
     *(unsigned int *)(((int)stk + 24)) = (FUN_8c058100(t1));
     FUN_8c01acee((*(int *)((a4 + 0x24))), (((int)stk + 16) + 0xC));
     FUN_8c07042a((((int)stk + 16) + 0x18), (*(int *)(((int)stk + 20))));
@@ -1672,7 +1672,7 @@ int FUN_8c05c95e(void)
     if ((unsigned int)t0 < (unsigned int)0x1) {
         t1 = FUN_8c06da40(0x8C0C1508);
         if (t1 != 0) {
-            t2 = FUN_8c06d4ca(t1);
+            t2 = fn_bIsActionJustPressed(t1);
             t21 = 0x1;
             if ((unsigned char)t2 == 1) {
             } else {
@@ -1693,7 +1693,7 @@ int FUN_8c05c95e(void)
                     sprintf(((int)stk + 8), 0x2, 0x0, 0x0, 0x8C0C14F8);
                     t9 = (FUN_8c06da40(((int)stk + 8)));
                     if (t9 != 0) {
-                        t14 = FUN_8c06d4ca(t9);
+                        t14 = fn_bIsActionJustPressed(t9);
                         if ((unsigned char)t14 == 1) {
                             break;
                         }

@@ -259,14 +259,14 @@ int mpdrv_check_port(int a4)
     int t25;
     register int t26;
 
-    t0 = *(int *)0x8C2F09FC;
-    t2 = *(int *)0x8C2F09FC;
+    t0 = *(int *)0x8C3664AC;
+    t2 = *(int *)0x8C3664AC;
     t3 = (((struct o10B4_int *)(t2))->v);
     t8 = *(int *)(((*(int *)(((((t2 + 0xFE8) + (((((((-t3) + 0x1) << 1) + ((-t3) + 0x1)) << 2) << 2) << 1)) + ((*(int *)(((a4 << 2) + 0x8C11D13C))) << 2)) + 0x0))) + 0x0));
     *(unsigned int *)(((int)stk + 0)) = t8;
     if ((t8 != -1) && (t8 != 0xFFFFFF00)) {
         t11 = (((int)stk + 0) + 0x2);
-        if (((((struct o10C4_int *)((*(int *)0x8C2F09FC)))->v)) == 1) {
+        if (((((struct o10C4_int *)((*(int *)0x8C3664AC)))->v)) == 1) {
             t11 = (((int)stk + 0) + 0x1);
         }
         t13 = *(signed char *)((t11 + 0x0));
@@ -280,7 +280,7 @@ int mpdrv_check_port(int a4)
         return 0x0;
     }
     *(unsigned int *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x4)) = ((*(int *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x4))) + 0x1);
-    if ((unsigned int)(*(int *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x4))) > (unsigned int)((((struct o10DC_int *)((*(int *)0x8C2F09FC)))->v))) {
+    if ((unsigned int)(*(int *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x4))) > (unsigned int)((((struct o10DC_int *)((*(int *)0x8C3664AC)))->v))) {
         *(unsigned char *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x1)) = (*(signed char *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x0)));
         *(unsigned char *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x0)) = 0x0;
         t25 = *(signed char *)((((t0 + 0x4) + ((a4 << 2) << 1)) + 0x0));

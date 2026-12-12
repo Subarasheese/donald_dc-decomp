@@ -430,11 +430,11 @@ int mpdrv_frame_recv_main(int a4)
         t0 = 0x8C11D13C;
         t1 = 0xF90;
         t2 = (*(int *)(((t7 << 2) + t0)));
-        t0 = (*(int *)0x8C47317C);
+        t0 = (*(int *)0x8C3664AC);
         t1 = (t1 + t0);
         t2 = (t2 + t1);
         if ((*(signed char *)((t2 + 0x0))) != 0) {
-            t2 = 0x8C1FE0A2;
+            t2 = 0x8C0F325E;
             t3 = t7;
             t0 = (mpdrv_check_port(t3));
             t3 = t7;
@@ -444,7 +444,7 @@ int mpdrv_frame_recv_main(int a4)
             t5 = t3;
             t6 = t3;
             for (;;) {
-                t0 = (*(int *)0x8C47317C);
+                t0 = (*(int *)0x8C3664AC);
                 t2 = (*(signed char *)((((0xF90 + t0) + t5) + 0x0)));
                 if (t2 != 0) {
                     t3 = t6;

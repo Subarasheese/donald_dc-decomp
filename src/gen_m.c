@@ -1468,8 +1468,8 @@ int FUN_8c0d823c(int a4, int a5, int a6, int a7)
     *(unsigned int *)0x8C11F368 = a7;
     FUN_8c0d8154(a7);
     t0 = (((struct o4_int *)0x8C328940)->v);
-    t1 = *(int *)0x8C3248FC;
     t2 = (FUN_8c0d818c(a4, a5, a6, a7));
+    t1 = *(int *)0x8C3248FC;
     if (t0 != a5) {
         (((struct o4_uint *)0x8C328940)->v) = a5;
         t0 = (((struct o0_int *)0x8C328940)->v);
@@ -1823,8 +1823,8 @@ int FUN_8c0d8a9c(int a4)
     register int t3;
 
     if (((((struct o0_int *)0x8C11F2D8)->v)) != 0) {
-        t0 = *(int *)0x8C11F274;
         t1 = (FUN_8c0e59f6());
+        t0 = *(int *)0x8C11F274;
         t2 = 0x8C11F274;
         if (t0 == 0) {
             (((struct o4_uint *)0x8C11F2D8)->v) = 0x1;

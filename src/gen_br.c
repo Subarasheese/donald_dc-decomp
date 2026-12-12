@@ -65,7 +65,7 @@ int FUN_8c05e8d4(int);
 int FUN_8c05eb4a(int);
 int FUN_8c05eb6e(int);
 int FUN_8c06bdc0(void);
-int FUN_8c06d4ca(int);
+int fn_bIsActionJustPressed(int);
 int FUN_8c06d626(void);
 int FUN_8c06da40(int);
 int FUN_8c075e00(void);
@@ -1356,7 +1356,7 @@ int FUN_8c06e1b0(void)
             sprintf(((int)stk + 8), 0x0, 0x0, 0x0, 0x8C0C14F8, (t2 - 2));
             t1 = (FUN_8c06da40(((int)stk + 8)));
             if (t1 != 0) {
-                t6 = FUN_8c06d4ca(t1);
+                t6 = fn_bIsActionJustPressed(t1);
                 if ((unsigned char)t6 == 1) {
                     break;
                 }

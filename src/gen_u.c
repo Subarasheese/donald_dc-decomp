@@ -88,11 +88,11 @@ int FUN_8c020624(int);
 int FUN_8c020730(int);
 int FUN_8c020758(int);
 int FUN_8c020c08(int, int, int);
-int FUN_8c03c958(int);
+int fn_p_stGetActorMechanics(int);
 int FUN_8c048140(int);
 int FUN_8c052800(int);
 int FUN_8c053800(void);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c0580f8(int);
 int FUN_8c0597c0(int);
 int FUN_8c059960(void);
@@ -238,7 +238,7 @@ int FUN_8c019dc0(int a4, int a5);
 int FUN_8c072282(int a4, int a5, float f4);
 int FUN_8c04d8da(int a4);
 int FUN_8c05c3c0(int a4, int a5);
-int FUN_8c083b80(int a4, int a5);
+int fn_SetActorPositionAndSector(int a4, int a5);
 float FUN_8c07af60(int a4, float f4, float f5);
 int FUN_8c094eee(int a4, int a5, Stk2 s);
 int FUN_8c0b22b6(int a4, int a5, int a6);
@@ -805,17 +805,17 @@ int FUN_8c05c3c0(int a4, int a5)
     return t1;
 }
 
-int FUN_8c083b80(int a4, int a5)
+int fn_SetActorPositionAndSector(int a4, int a5)
 {
     register int t0;
 
-    t0 = FUN_8c03c958(a4);
+    t0 = fn_p_stGetActorMechanics(a4);
     FUN_8c01638a((*(int *)((a4 + 0x24))), a5);
     FUN_8c01638a((*(int *)((a4 + 0x20))), a5);
     (((struct oF8_float *)(t0))->v) = 0.0f;
     (((struct oFC_float *)(t0))->v) = 0.0f;
     (((struct o100_float *)(t0))->v) = 0.0f;
-    return FUN_8c055a5c(a4, a5);
+    return fn_vSectInfoInitForSingleCharacter(a4, a5);
 }
 
 float FUN_8c07af60(int a4, float f4, float f5)

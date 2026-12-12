@@ -316,32 +316,20 @@ int FUN_8c065166(int a4);
 
 int kmytex_VQFreeEntry(int a4)
 {
-    register int t0;
-    register int t1;
+    /* the VQ texture entries: their count at 0x8C12015C, 76-byte entries from *(0x8C120198); the entry at a4 loses its
+       bit 0 (in use). Returns what the original leaves in r0: 0x48 after a match, else the entry's address */
+    register unsigned int t1;
     register int t2;
-    register int t3;
 
-    if ((unsigned int)0x0 < (unsigned int)((((struct o0_int *)0x8C0F43E8)->v))) {
-        t0 = 0x0;
-        t1 = 0x0;
-        for (;;) {
-            t3 = (((struct o3C_int *)0x8C0F43E8)->v);
-            t2 = ((t1 * 0x4C) + t3);
-            if (((t1 * 0x4C) + t3) == a4) {
-                t0 = ((((struct o3C_int *)0x8C0F43E8)->v));
-                t3 = (*(short *)((((t1 * 0x4C) + t0) + 0x0)));
-                t3 = (t3 & 0xFFFE);
-                *(unsigned short *)((((t1 * 0x4C) + t0) + 0x0)) = t3;
-                t2 = 0x48;
-            }
-            t1 = (t1 + 0x1);
-            if ((unsigned int)t1 >= (unsigned int)((((struct o0_int *)0x8C0F43E8)->v))) {
-                break;
-            }
+    t2 = 0x0;
+    for (t1 = 0x0; t1 < (unsigned int)(*(int *)0x8C12015C); t1++) {
+        t2 = (int)(t1 * 0x4C) + (*(int *)0x8C120198);
+        if (t2 == a4) {
+            *(unsigned short *)(t2) = (unsigned short)(*(short *)(t2) & 0xFFFE);
+            t2 = 0x48;
         }
-        t0 = t2;
     }
-    return t0;
+    return t2;
 }
 
 

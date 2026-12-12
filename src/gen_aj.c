@@ -184,7 +184,7 @@ int FUN_8c071d06(int a4, int a5);
 int FUN_8c05ab1c(int a4, int a5);
 void kmiGuaranteeFFModeProcessOver(int a4, int a5, int a6, int a7);
 int FUN_8c11a9d0(int a4, int a5, int a6, int a7, int a8, int a9, float f4, float f5, float f6, float f7, float f8, float f9, float f10);
-int FUN_8c0438e0(int a4, int a5, int a6, int a7, int a8);
+int FUN_8c0438e0(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15);
 int FUN_8c1191d0(int a4, int a5, int a6, int a7);
 int mpdrv_make_devicedata(int a4, int a5);
 int FUN_8c113ab0(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13);
@@ -1187,13 +1187,20 @@ int FUN_8c11a9d0(int a4, int a5, int a6, int a7, int a8, int a9, float f4, float
     return t4;
 }
 
-int FUN_8c0438e0(int a4, int a5, int a6, int a7, int a8)
+int FUN_8c0438e0(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15)
 {
     int stk[17];
     register int t1;
     int t2;
 
-    stk[8] = a8;
+    stk[8] = a8;    /* the caller's stack words 0-7: a strip head (32 bytes), passed by value; kmyMemCopy reads them */
+    stk[9] = a9;
+    stk[10] = a10;
+    stk[11] = a11;
+    stk[12] = a12;
+    stk[13] = a13;
+    stk[14] = a14;
+    stk[15] = a15;
     *(unsigned int *)((((((struct o8_int *)0x8C12EA4C)->v)) + 0x0)) = (0x7 & ((unsigned int)((unsigned int)a8 >> 16) >> 8));
     t1 = (((struct o0_int *)0x8C12EA4C)->v);
     t2 = *(int *)(((((0x7 & ((unsigned int)((unsigned int)a8 >> 16) >> 8)) << 2) + t1) + 0x0));

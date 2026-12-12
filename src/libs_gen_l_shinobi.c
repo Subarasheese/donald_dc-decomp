@@ -198,7 +198,7 @@ int FUN_8c0b057c(int a4, int a5, int a6);
 int kmytex_FBAllocEntry(void);
 int FUN_8c0168a0(int a4, int a5);
 int FUN_8c0554a0(int a4);
-int FUN_8c055a5c(int a4, int a5);
+int fn_vSectInfoInitForSingleCharacter(int a4, int a5);
 int FUN_8c082a9a(int a4);
 int FUN_8c089380(int a4);
 int FUN_8c092de0(int a4);

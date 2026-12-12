@@ -85,7 +85,7 @@ int FUN_8c04d6a4(void);
 int FUN_8c04dbc8(int);
 int FUN_8c04f700(void);
 int FUN_8c054f34(int, int);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c055c1a(int);
 int FUN_8c058a76(int, int, int);
 int FUN_8c0592c0(int, int, int, int);
@@ -287,31 +287,19 @@ int FUN_8c095e00(int a4, int a5, int a6, int a7);
 
 int kmytex_FBFreeEntry(int a4)
 {
-    register int t0;
+    /* the frame-buffer texture entries: their count at 0x8C120158, 24-byte entries from *(0x8C120170); the entry at a4
+       loses its bit 0 (in use). Returns the last entry's address, as the original leaves it in r0 */
+    register unsigned int t0;
     register int t1;
-    register int t2;
-    register int t3;
 
-    if ((unsigned int)0x0 < (unsigned int)((((struct o0_int *)0x8C0F43E4)->v))) {
-        t0 = 0x0;
-        for (;;) {
-            t2 = (((struct o18_int *)0x8C0F43E4)->v);
-            t1 = (((((t0 << 1) + t0) << 2) << 1) + t2);
-            if ((((((t0 << 1) + t0) << 2) << 1) + t2) == a4) {
-                t2 = (((struct o18_int *)0x8C0F43E4)->v);
-                t3 = (*(short *)(((((((t0 << 1) + t0) << 2) << 1) + t2) + 0x0)));
-                t3 = (t3 & 0xFFFE);
-                *(unsigned short *)(((((((t0 << 1) + t0) << 2) << 1) + t2) + 0x0)) = t3;
-                t1 = t0;
-            }
-            t0 = (t0 + 0x1);
-            if ((unsigned int)t0 >= (unsigned int)((((struct o0_int *)0x8C0F43E4)->v))) {
-                break;
-            }
+    t1 = 0x0;
+    for (t0 = 0x0; t0 < (unsigned int)(*(int *)0x8C120158); t0++) {
+        t1 = (int)(t0 * 0x18) + (*(int *)0x8C120170);
+        if (t1 == a4) {
+            *(unsigned short *)(t1) = (unsigned short)(*(short *)(t1) & 0xFFFE);
         }
-        t0 = t1;
     }
-    return t0;
+    return t1;
 }
 
 

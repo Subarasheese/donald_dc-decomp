@@ -1,6 +1,16 @@
 8C020624 FUN_8c0199c4
 8C03C070 fn_vReinitAI
 8C03C28C fn_vSimulateMindAllocationFromAnotherMind
+# AI dispatchers and procedures identified from the Dreamcast script tables
+8C030142 fn_p_stButtonCondition
+8C0397D4 fn_p_stChangeComportIntelligenceProcedure
+8C03983A fn_p_stChangeComportReflexProcedure
+8C03D636 fn_p_stEvalKeyWord
+8C03D64E fn_p_stEvalCondition
+8C03D6C0 fn_p_stEvalFunction
+8C03D6DA fn_p_stEvalOperator
+8C03D6FE fn_p_stEvalProcedure
+# Additional function and data symbols
 8C020730 FUN_8c064e90
 8C020758 FUN_8c064eb8
 8C304C58 g_8c2cff2c
@@ -290,7 +300,7 @@ CDA08C01 FUN_8c04ee88
 8C0633A0 FUN_8c055420
 8C0634E0 FUN_8c055560
 8C063584 FUN_8c055604
-8C0639DC FUN_8c055a5c
+8C0639DC fn_vSectInfoInitForSingleCharacter
 8C063A62 FUN_8c055ae2
 8C063B6A FUN_8c055bea
 8C063B9A FUN_8c055c1a

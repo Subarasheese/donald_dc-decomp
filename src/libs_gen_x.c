@@ -692,7 +692,7 @@ int FUN_8c064b2a(int a4, int a5, int a6, int a7)
     if ((unsigned char)t3 != 0) {
         return FUN_8c064546((*(int *)((a4 + 0x24))));
     }
-    FUN_8c0156ca((*(int *)((a4 + 0x24))), (*(int *)(((((*(int *)0x8C0C7504) - 1) << 2) + 0x8C2DB2F0))), (*(int *)((a4 + 0x20))), a7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24), *(int *)((int)stk + 0 + 28));
+    FUN_8c0156ca((*(int *)((a4 + 0x24))), (*(int *)(((((*(int *)0x8C0D0508) - 1) << 2) + 0x8C310128))), (*(int *)((a4 + 0x20))), a7, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24), *(int *)((int)stk + 0 + 28));
     t11 = FUN_8c064546((*(int *)((a4 + 0x24))));
     *(unsigned int *)((a4 + 0x28)) = (*(int *)0x8C31186C);
     return t11;

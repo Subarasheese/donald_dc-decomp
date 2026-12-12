@@ -85,7 +85,7 @@ int FUN_8c04d6a4(void);
 int FUN_8c04dbc8(int);
 int FUN_8c04f700(void);
 int FUN_8c054f34(int, int);
-int FUN_8c055a5c(int, int);
+int fn_vSectInfoInitForSingleCharacter(int, int);
 int FUN_8c055c1a(int);
 int FUN_8c058a76(int, int, int);
 int FUN_8c0592c0(int, int, int, int);
@@ -292,12 +292,12 @@ int FUN_8c028280(int a4)
     register int t1;
 
     t1 = (((struct o0_int *)0x8C0CD7D8)->v);
-    if (((unsigned int)0x0 < (unsigned int)t1) && (t0 = (((struct o0_int *)0x8C1408D0)->v), t0 != a4)) {
+    if (((unsigned int)0x0 < (unsigned int)t1) && (t0 = (((struct o0_int *)0x8C174D88)->v), t0 != a4)) {
         t0 = 0x0;
         for (;;) {
             t0 = (t0 + 0x1);
             if ((unsigned int)t0 < (unsigned int)t1) {
-                if ((*(int *)((((t0 << 2) << 1) + 0x8C1408D0))) == a4) {
+                if ((*(int *)((((t0 << 2) << 1) + 0x8C174D88))) == a4) {
                     break;
                 }
                 continue;
@@ -305,14 +305,14 @@ int FUN_8c028280(int a4)
             return 0x0;
         }
         if ((unsigned int)t0 < (unsigned int)t1) {
-            (((struct o8_uint *)0x8C0CD7D8)->v) = (*(int *)((((t0 << 2) << 1) + 0x8C1408D4)));
+            (((struct o8_uint *)0x8C0CD7D8)->v) = (*(int *)((((t0 << 2) << 1) + 0x8C174D8C)));
             (((struct o4_uint *)0x8C0CD7D8)->v) = a4;
             return 0x1;
         }
         return 0x0;
     }
     if ((unsigned int)0x0 < (unsigned int)t1) {
-        (((struct o8_uint *)0x8C0CD7D8)->v) = ((((struct o4_int *)0x8C1408D0)->v));
+        (((struct o8_uint *)0x8C0CD7D8)->v) = ((((struct o4_int *)0x8C174D88)->v));
         (((struct o4_uint *)0x8C0CD7D8)->v) = a4;
         return 0x1;
     }

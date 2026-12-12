@@ -40,7 +40,7 @@ int kmyWriteFogTable(void)
         t2 = 0x200;
         t3 = 0x0;
         do {
-            t4 = *(int *)((t3 + 0x8C4707EC));
+            t4 = *(int *)((t3 + 0x8C372AE8));
             kmiWriteRegister(t2, t4);
             t3 = (t3 + 0x4);
             t2 = (t2 + 0x4);

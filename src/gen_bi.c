@@ -907,8 +907,8 @@ int FUN_8c0eaea8(int a4, int a5, int a6, int a7)
     goto L_8C0EAFB4;
     L_8C0EAF90:;
     v0_4 = *(int *)(((int)stk + 8));
-    v0_3 = (*(int *)(((int)stk + 12))) == 0;
     v0_5 = ((FUN_8c0eafda(v0_6, (v0_1 + v0_4), (v0_2 - v0_4), (((int)stk + 4) + 0x8))));
+    v0_3 = (*(int *)(((int)stk + 12))) == 0;
     if (v0_3) goto L_8C0EAFB4;
     *(unsigned int *)((v0_0 + 0x0)) = ((*(int *)(((int)stk + 8))) + (*(int *)(((int)stk + 12))));
     goto L_8C0EAFB4;

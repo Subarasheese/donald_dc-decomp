@@ -37,7 +37,7 @@ int FUN_8c079928(int, int, int, int);
 int setjmp(int);
 int FUN_8c119c7e(int a4, int a5, int a6, int a7);
 int FUN_8c114ee6(int a4, int a5, int a6, int a7);
-int FUN_8c09878c(int a4, int a5, int a6);
+int fn_SetActorMechanicsPosition(int a4, int a5, int a6);
 int FUN_8c015212(int a4, int a5);
 int FUN_8c05af2c(int a4, int a5, int a6, int a7);
 
@@ -170,7 +170,7 @@ int FUN_8c114ee6(int a4, int a5, int a6, int a7)
     return 0x0;
 }
 
-int FUN_8c09878c(int a4, int a5, int a6)
+int fn_SetActorMechanicsPosition(int a4, int a5, int a6)
 {
     register int t0;
     register int t1;

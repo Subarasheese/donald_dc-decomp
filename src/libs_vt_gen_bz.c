@@ -211,7 +211,7 @@ void vmsfs_c_setfunc(int a4, int a5)
 
 int mpdrv_get_timeout(void)
 {
-    return (unsigned short)(short)((unsigned int)(*(int *)((0x10C0 + (*(int *)0x8C47317C)))) >> 16);
+    return (unsigned short)(short)((unsigned int)(*(int *)((0x10C0 + (*(int *)0x8C3664AC)))) >> 16);
 }
 
 

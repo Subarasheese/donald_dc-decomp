@@ -59,7 +59,11 @@ int FUN_8c04711c(int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a1
     register int t49;
     register int t50;
 
-    stk[16] = a8;
+    stk[16] = a8;   /* the caller's stack words 0-4: the frame's words 16-20 (28 bytes of locals, 32 saved) */
+    stk[17] = a9;
+    stk[18] = a10;
+    stk[19] = a11;
+    stk[20] = a12;
     *(unsigned int *)(((int)stk + 28)) = a7;
     *(unsigned int *)(((int)stk + 4)) = a4;
     *(unsigned int *)(((int)stk + 16)) = a5;

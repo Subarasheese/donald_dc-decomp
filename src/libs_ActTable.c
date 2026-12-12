@@ -176,8 +176,8 @@ int fn_vUnuseAllRulesFromSchedule(int a4)
 
 int fn_p_stGetTableAction(int a4, int a5)
 {
-    (((struct o1_uchar *)0x8C2DD1B0)->v) = (*(signed char *)((((*(int *)(((*(int *)((a4 + 0x10))) + 0x0))) + ((unsigned short)(unsigned char)a5 * (unsigned short)0x68)) + 0x66)));
-    (((struct o0_uchar *)0x8C2DD1B0)->v) = (*(signed char *)((((*(int *)(((*(int *)((a4 + 0x10))) + 0x0))) + ((unsigned short)(unsigned char)a5 * (unsigned short)0x68)) + 0x67)));
+    (((struct o1_uchar *)0x8C312140)->v) = (*(signed char *)((((*(int *)(((*(int *)((a4 + 0x10))) + 0x0))) + ((unsigned short)(unsigned char)a5 * (unsigned short)0x68)) + 0x66)));
+    (((struct o0_uchar *)0x8C312140)->v) = (*(signed char *)((((*(int *)(((*(int *)((a4 + 0x10))) + 0x0))) + ((unsigned short)(unsigned char)a5 * (unsigned short)0x68)) + 0x67)));
     return ((((struct o60_int *)(((*(int *)(((*(int *)((a4 + 0x10))) + 0x0))) + ((unsigned short)(unsigned char)a5 * (unsigned short)0x68))))->v));
 }
 

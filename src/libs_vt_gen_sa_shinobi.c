@@ -148,7 +148,7 @@ int make_header(int a4, int a5)
     register int t13;
 
     *(unsigned int *)(((int)stk + 4)) = (*(int *)((a5 + 0x0)));
-    if ((*(int *)((0x10C4 + (*(int *)0x8C47317C)))) == 1) {
+    if ((*(int *)((0x10C4 + (*(int *)0x8C3664AC)))) == 1) {
         *(unsigned char *)((a4 + 0xB)) = (*(signed char *)((((int)stk + 4) + 0x0)));
         *(unsigned char *)((a4 + 0xA)) = (*(signed char *)(((((int)stk + 4) + 0x1) + 0x0)));
         *(unsigned char *)((a4 + 0x9)) = (*(signed char *)((((((int)stk + 4) + 0x1) + 0x1) + 0x0)));

@@ -227,7 +227,7 @@ int pl_enter_state_36(int a4, int a5);
 int menu_ui_task_34_bind_models(int a4, int a5);
 int FUN_0c0d665c(int a4);
 int FUN_0c0d7bf0(void);
-void gdFsReqRd32(int a4, int a5, int a6);
+int gdFsReqRd32(int a4, int a5, int a6);
 int vmsfs_frename(int a4, int a5, int a6);
 int FUN_0c10cf60(int a4, int a5, int a6, int a7);
 int ADXB_ExecOneWav16(int a4, int a5, int a6, int a7);

@@ -297,10 +297,6 @@ int FUN_8c1038ca(int a4);
 void FUN_8c1039d2(int a4);
 int FUN_8c10444c(int a4, int a5, int a6);
 int kmyiCheckRenderPacket(int a4);
-int FUN_8c110fa0(void);
-int FUN_8c110fe4(void);
-int FUN_8c111006(void);
-int FUN_8c11104a(void);
 int FUN_8c11624a(int a4);
 int FUN_8c02064c(int a4);
 int FUN_8c020758(int a4);
@@ -1605,58 +1601,6 @@ int kmyiCheckRenderPacket(int a4)
         }
     }
     return t0;
-}
-
-int FUN_8c110fa0(void)
-{
-    register int t0;
-    register int t2;
-
-    t0 = *(int *)0x8C120568;
-    if (t0 == 0) {
-        return 0x0;
-    }
-    t2 = ((int (*)(void))(((((struct o40_int *)(t0))->v))))();
-    return t2;
-}
-
-int FUN_8c110fe4(void)
-{
-    register int t0;
-    register int t2;
-
-    t0 = *(int *)0x8C120568;
-    if (t0 == 0) {
-        return 0xFFFFFE70;
-    }
-    t2 = ((int (*)(void))(((((struct o48_int *)(t0))->v))))();
-    return t2;
-}
-
-int FUN_8c111006(void)
-{
-    register int t0;
-    register int t2;
-
-    t0 = *(int *)0x8C120568;
-    if (t0 == 0) {
-        return 0xFFFFFE70;
-    }
-    t2 = ((int (*)(void))(((((struct o4C_int *)(t0))->v))))();
-    return t2;
-}
-
-int FUN_8c11104a(void)
-{
-    register int t0;
-    register int t2;
-
-    t0 = *(int *)0x8C120568;
-    if (t0 == 0) {
-        return 0x0;
-    }
-    t2 = ((int (*)(void))(((((struct o54_int *)(t0))->v))))();
-    return t2;
 }
 
 int FUN_8c02064c(int a4)

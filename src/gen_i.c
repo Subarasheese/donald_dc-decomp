@@ -97,7 +97,7 @@ int FUN_8c05b6e8(int);
 int FUN_8c05caa0(int);
 int FUN_8c05d4ca(int);
 int FUN_8c066550(int);
-int FUN_8c06d4ca(int);
+int fn_bIsActionJustPressed(int);
 int FUN_8c06da40(int);
 int FUN_8c06e6dc(int);
 int FUN_8c06f522(int, int, int);
@@ -318,11 +318,12 @@ int FUN_8c0124d2(int a4, int a5, int a6, int a7)
         t0 = t1;
     }
     t1 = *(signed char *)((a4 + 0x2));
-    *(volatile int *)((((*(int *)((0x8C153558 + ((unsigned char)t1 << 2)))) + (((unsigned short)t0 << 2) << 1)) + 0x4));
-    *(volatile short *)((a4 + 0xC));
-    *(volatile int *)((a4 + 0x8));
-    *(volatile int *)(((*(int *)((((unsigned char)t1 << 2) + 0x8C15315C))) + 0x0));
-    sprintf(0x8C153964, a5, a6, a7, 0x8C0BD81C);
+    /* "From %s '%s' (line:%d):\n>>%s\n": the module's name, the file, the line, the message */
+    ((int (*)(int, int, int, int, int, int, int, int, int))(sprintf))(0x8C153964, a5, a6, a7, 0x8C0BD81C,
+        *(int *)(((*(int *)((((unsigned char)t1 << 2) + 0x8C15315C))) + 0x0)),
+        *(int *)((a4 + 0x8)),
+        (unsigned short)*(short *)((a4 + 0xC)),
+        *(int *)((((*(int *)((0x8C153558 + ((unsigned char)t1 << 2)))) + (((unsigned short)t0 << 2) << 1)) + 0x4)));
     return 0x8C153964;
 }
 
@@ -1236,7 +1237,7 @@ int FUN_8c05ca02(void)
             sprintf(((int)stk + 8), 0x0, 0x0, 0x0, 0x8C0C14F8);
             t1 = (FUN_8c06da40(((int)stk + 8)));
             if (t1 != 0) {
-                t6 = FUN_8c06d4ca(t1);
+                t6 = fn_bIsActionJustPressed(t1);
                 if ((unsigned char)t6 == 1) {
                     break;
                 }

@@ -16,7 +16,7 @@ faults into the dispatch table. See port/README.md.
 import os as _tp_os, sys as _tp_sys  # noqa: E401  every tools folder on the import path (tools/toolpath.py)
 _tp_sys.path.insert(0, _tp_os.path.normpath(_tp_os.path.join(_tp_os.path.dirname(_tp_os.path.abspath(__file__)), '..')))
 import toolpath  # noqa: E402,F401
-import argparse, concurrent.futures as cf, os, re, subprocess, sys
+import argparse, concurrent.futures as cf, glob, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -180,12 +180,12 @@ GAME_FLAGS = ['-std=gnu89', '-O1', '-g', '-w', '-fno-pie', '-fno-pic', '-fwrapv'
               '-ftrivial-auto-var-init=zero',
               '-Wno-error=incompatible-pointer-types', '-Wno-error=int-conversion', '-Wno-error=implicit-function-declaration',
               '-Wno-error=implicit-int', '-Wno-error=return-type', '-Wno-error=incompatible-function-pointer-types',
-              '-I' + os.environ['PORT_SRC'], '-I' + os.path.join(ROOT, 'src'),
+              '-I' + os.environ['PORT_SRC'], '-I' + os.path.join(ROOT, 'src'), '-I' + ROOT,
               '-I' + os.path.join(ROOT, 'port', 'runtime'),
               '-include', os.path.join(ROOT, 'port', 'runtime', 'prelude.h')]
 HOST_FLAGS = ['-std=gnu11', '-O2', '-g', '-Wall', '-fno-pie', '-fno-pic', '-I' + os.path.join(ROOT, 'port', 'runtime'),
               '-I' + os.path.join(ROOT, 'port', 'third_party', 'sa_numeric')]
-RUNTIME = sorted('port/runtime/' + f for f in os.listdir(os.path.join(ROOT, 'port', 'runtime')) if f.endswith('.c'))
+RUNTIME = sorted('port/runtime/' + f for f in os.listdir(os.path.join(ROOT, 'port', 'runtime')) if f.endswith('.c') and f != 'nlib.c')
 NUMERIC = ['port/third_party/sa_numeric/math.c']
 
 
@@ -213,9 +213,13 @@ ASM_BODIES = {
     'ia_getsr': 'return port_sr;', 'get_sr': 'return port_sr;',
     'ia_setsr': 'port_sr = v;', 'set_sr': 'port_sr = v;',
     'getfr15': 'return port_fr15;',             # the caller's leftover fr15, truncated: see port/README.md
+    'cache_ocbp': '(void)address;',
     'mvn208': '__builtin_memcpy(d, s, 208);',
     'masksr': 'port_sr = (port_sr | 0xF0) ^ 0x10;', 'unmasksr': 'port_sr &= ~0xF0;',
     'setgbr': '(void)v;', 'iaOcbp': '(void)p;', 'iaOcbi': '(void)p;', 'iaOcbwb': '(void)p;', 'trapa48': '', 'trapa65': '',
+    'iaMovca': '*(volatile int *)p = v;',                                   # movca.l r0,@rn: the store, with no cache to allocate
+    'iaDmulsH': 'return (int)(((long long)a * (long long)b) >> 32);',      # dmuls.l then sts mach: the product's high word
+    'iaSaveFpRegs': '(void)p;',                                             # the host keeps no SH-4 FPU registers to save
 }
 ASM_PROLOGUE = 'extern int port_sr, port_fr15;\nvoid port_asm_unimplemented(const char *);\n'
 
@@ -251,7 +255,186 @@ def native_text(src):
     t = _native_text(src)
     if t is None:
         t = open(src, errors='replace').read()
-    return high_literals(t)
+    t = rom_writes(t)
+    game_code = '/sdk/' not in src and not re.search(r'_(kamui|shinobi|sofdec|runtime|naomi|boot)(_\d+)?\.c$', src)
+    return trace_text(original_text(high_literals(t))) if game_code else high_literals(t)
+
+
+def rom_writes(t):
+    """a store to a constant address in the boot ROM and flash (0x00000000-0x0021FFFF): the console drops it (the game's own
+    error trap writes 5 to address 0, POS_fn_vMulMatrixVertex for a matrix of no known type); on the host it would fault"""
+    def drop(m):
+        return '(void)(%s);   /* the console\'s ROM drops this write */' % m.group(2) if int(m.group(1), 16) < 0x220000 else m.group(0)
+    return re.sub(r'\*\((?:volatile )?(?:unsigned )?(?:int|short|char) \*\)(0x[0-9A-Fa-f]{1,8}) = ([^;]+);', drop, t)
+
+
+# functions the port always runs from the original code: their original ends in a `bra` into a listed function that has no C
+# and reads the registers the branching function set up (FUN_8c12172c, the video decoder's coefficient loop, picks up
+# r8-r14 from either). A C call passes r4-r7 only, so the continuation would start on someone else's registers
+ORIGINAL_ALWAYS = ('FUN_8c1214d8', 'FUN_8c121578')
+
+
+def original_text(t):
+    """NATIVE_ORIGINAL=<regex>: the game's definitions whose names match are renamed out of the way (static, unused), so the
+    port runs those functions from the original code (sh4.c, as a function with no C): one suspect, or a group of them, tested
+    against the C without changing the C. ORIGINAL_ALWAYS are renamed the same way in every build"""
+    pat = os.environ.get('NATIVE_ORIGINAL')
+    always = '^(%s)$' % '|'.join(ORIGINAL_ALWAYS)
+    def ren(m):
+        if not re.search(always, m.group(2)) and not (pat and re.search(pat, m.group(2))):
+            return m.group(0)
+        return 'static __attribute__((unused)) %s%s__orig_c(%s)\n{' % (m.group(1), m.group(2), m.group(3))
+    return re.sub(r'(?m)^((?:static\s+)?[A-Za-z_][\w \t\*]*?\b)(\w+)\(([^;{)]*)\)\n\{', ren, t)
+
+
+def trace_text(t):
+    """NATIVE_TRACE=<regex>: every definition whose name matches and whose parameters and result are ints gets a wrapper that
+    prints its arguments and result, the first 4 calls after frame NATIVE_TRACE_FROM (default 0): which of the game's
+    functions run at a moment, and what they answer (a menu that waits on a condition)"""
+    pat = os.environ.get('NATIVE_TRACE')
+    if not pat:
+        return t
+    start = int(os.environ.get('NATIVE_TRACE_FROM', '0'))
+    out, add, decl = t, [], []
+    for m in re.finditer(r'(?m)^int (\w+)\(((?:(?:int|float) \w+(?:, )?)*|void)\)\n\{', t):
+        name, params = m.group(1), m.group(2)
+        if not re.search(pat, name):
+            continue
+        args = [] if params == 'void' else [p.split()[1] for p in params.split(', ')]
+        out = out.replace('int %s(%s)\n{' % (name, params), 'int %s__traced(%s)\n{' % (name, params), 1)
+        decl.append('int %s(%s);\nint %s__traced(%s);' % (name, params, name, params))
+        fmt = ' '.join('%g' if p.startswith('float') else '%08X' for p in ([] if params == 'void' else params.split(', ')))
+        add.append('int %s(%s)\n{\n    extern unsigned long port_frames; static int n_;\n    int r_ = %s__traced(%s);\n'
+                   '    if (port_frames >= %dul && n_ < (int)NATIVE_TRACE_N) { n_++; dprintf(2, "TRACE %%lu %s(%s) = %%08X\\n", port_frames%s, r_); }\n'
+                   '    return r_;\n}\n' % (name, params, name, ', '.join(args), start, name, fmt,
+                                           ''.join(', ' + a for a in args)))
+    if not add:
+        return t
+    head = 'int dprintf(int, const char *, ...);\n#define NATIVE_TRACE_N %s\n' % os.environ.get('NATIVE_TRACE_N', '4') + '\n'.join(decl) + '\n'
+    first = out.split('\n', 1)
+    if first[0].startswith('/* @unit'):
+        return first[0] + '\n' + head + first[1] + '\n' + '\n'.join(add)
+    return head + out + '\n' + '\n'.join(add)
+
+
+# The Dreamcast game's cos uses float arguments and results. Keep it
+# separate from the host's double-precision libm symbol.
+NATIVE_GAME_NAMES = {'cos': 'port_dc_cosf'}
+
+
+def _symbol_function(sym):
+    """the functions.txt name of the function symbols.txt calls sym, when functions.txt itself lists it under another name
+    (Donald's cos is FUN_8c07b958): the game's C declares the library name, the build defines the other"""
+    fns = {}
+    for line in open(os.path.join(ROOT, 'functions.txt')):
+        p = line.split()
+        if len(p) == 4 and p[0] == 'F':
+            if p[3] == sym:
+                return None
+            fns[int(p[1], 16)] = p[3]
+    path = os.path.join(ROOT, 'symbols.txt')
+    if os.path.exists(path):
+        for line in open(path, errors='replace'):
+            p = line.split()
+            if len(p) == 2 and p[1] == sym and int(p[0], 16) in fns:
+                return fns[int(p[0], 16)]
+    return None
+
+
+_COS_AS = _symbol_function('cos')
+
+
+SHIFT_PRELUDE = ('/* shifts by a register count: SH-4 shad/shld meaning (native_build.py shift_text) */\n'
+                 'static inline int port_shad(int y, int x) '
+                 '{ return x >= 0 ? (int)((unsigned int)y << (x & 31)) : ((-x) & 31) ? (y >> ((-x) & 31)) : (y >> 31); }\n'
+                 'static inline unsigned int port_shld(unsigned int y, int x) '
+                 '{ return x >= 0 ? y << (x & 31) : ((-x) & 31) ? (y >> ((-x) & 31)) : 0; }\n')
+
+
+def _operand_back(t, end):
+    """start of the operand that ends at t[end-1]: a parenthesized group or a name/number; None if neither"""
+    if end <= 0:
+        return None
+    if t[end - 1] == ')':
+        depth = 0
+        for i in range(end - 1, -1, -1):
+            depth += t[i] == ')'
+            depth -= t[i] == '('
+            if depth == 0:
+                return i
+        return None
+    i = end
+    while i > 0 and (t[i - 1].isalnum() or t[i - 1] == '_'):
+        i -= 1
+    return i if i < end else None
+
+
+_CAST = r'\((?:unsigned |signed )?(?:char|short|int)\)'
+_CAST_BACK = re.compile(_CAST + r'$')
+_CAST_FWD = re.compile(r'-|' + _CAST)
+
+
+def _operand_fwd(t, start):
+    """end (exclusive) of the operand that starts at t[start]: casts and a minus taken in"""
+    m = _CAST_FWD.match(t, start)
+    if m:
+        return _operand_fwd(t, m.end())
+    if start < len(t) and t[start] == '(':
+        depth = 0
+        for i in range(start, len(t)):
+            depth += t[i] == '('
+            depth -= t[i] == ')'
+            if depth == 0:
+                return i + 1
+        return None
+    i = start
+    while i < len(t) and (t[i].isalnum() or t[i] == '_'):
+        i += 1
+    if i > start and i < len(t) and t[i] == '(':          # a call: the name and its arguments
+        return _operand_fwd(t, i)
+    return i if i > start else None
+
+
+def shift_text(t):
+    """The lifter writes a shift by a register as `((int)y << (int)x)` (shad) or `((unsigned int)y << (int)x)` (shld): SHC makes one
+    instruction of it, whose negative count shifts right (gen_core.py). C leaves a count outside 0-31 undefined and x86 masks it
+    (a left shift by x & 31), so the native build spells the SH-4 meaning out: port_shad / port_shld"""
+    if ' << (int)' not in t:
+        return t
+    out, n, before = t, 0, -1
+    while n != before:                    # again for the shifts inside one just rewritten (their positions moved)
+        before = n
+        out, n = _shift_pass(out, n)
+    return SHIFT_PRELUDE + out if n else t
+
+
+def _shift_pass(out, n):
+    for m in reversed(list(re.finditer(r' << \(int\)', out))):
+        pos = m.start()
+        ys = _operand_back(out, pos)
+        if ys is None:
+            continue
+        while True:                       # the shift's own cast, `((int)` or `((unsigned int)`, or a cast of the operand to take in
+            for cast, fn in (('(int)', 'port_shad'), ('(unsigned int)', 'port_shld')):
+                cs = ys - len(cast)
+                if cs >= 1 and out[cs:ys] == cast and out[cs - 1] == '(':
+                    break
+            else:
+                cm = _CAST_BACK.search(out, 0, ys)
+                if cm:
+                    ys = cm.start()
+                    continue
+                fn = None
+            break
+        if fn is None:
+            continue
+        xs = m.end()
+        xe = _operand_fwd(out, xs)
+        if xe is None or xe >= len(out) or out[xe] != ')':
+            continue
+        out = out[:cs - 1] + '%s(%s, %s)' % (fn, out[ys:pos], out[xs:xe]) + out[xe + 1:]
+        n += 1
+    return out, n
 
 
 def _native_text(src):
@@ -263,11 +446,51 @@ def _native_text(src):
     t = sh4abi.frame_text(t, os.path.basename(src)) or t
     t = sh4abi.cast_text(t) or t
     t = sh4abi.float_ret_text(t) or t
+    if re.search(r'\bfloat\s+cos\s*\(\s*float\b', t):
+        t = re.sub(r'\bcos\b', _COS_AS or NATIVE_GAME_NAMES['cos'], t)
+    # a sprintf called through a cast (to pass its stack words) goes through the rewrite below like a direct call
+    t = re.sub(r'\(\(int \(\*\)\(int(?:, int)+\)\)\(sprintf\)\)', 'sprintf', t)
+    # A game whose own sprintf is defined as (int, StkN) (SHC's: the buffer in r4, the format and what follows on the stack;
+    # Donald's gen_x.c) has its callers passing the stack words as one structure (sh4abi.frame_text). Outside the unit that
+    # defines it the call goes to the host's sprintf: the words become its variadic arguments again
+    if not re.search(r'(?m)^int sprintf\(int a4, Stk\d+ s\)\n\{', t):
+        t, n_stk = re.subn(r'(?m)^int sprintf\(int(?: \w+)?, Stk\d+(?: \w+)?\);$', 'int sprintf(int, int, ...);', t)
+        # a call through a cast to the definition's type (the ABI pass gives a cast call the words as one structure)
+        t, n_cast = re.subn(r'\(\(int \(\*\)\(int, Stk\d+\)\)\(sprintf\)\)\(', 'sprintf(', t)
+        if n_cast and not n_stk and not re.search(r'(?m)^(?:extern\s+)?int\s+sprintf\s*\(', t):
+            t = 'int sprintf(int, int, ...);\n' + t
+        if n_stk or n_cast:
+            for call in reversed(list(re.finditer(r'\bsprintf\(', t))):
+                args, end = sh4abi.call_args(t, call.end() - 1)
+                if args and len(args) == 2:
+                    m = re.fullmatch(r'\s*\(*\(Stk\d+\)\{\{(.*)\}\}\)*\s*', args[1], re.S)
+                    m2 = re.fullmatch(r'\s*\*\(Stk(\d+) \*\)(.*?)\s*', args[1], re.S)
+                    if m:
+                        words = sh4abi.call_args('(' + m.group(1) + ')', 0)[0]
+                        t = t[:call.end()] + ', '.join(a.strip() for a in [args[0], *words]) + t[end - 1:]
+                    elif m2:                     # the words read from the frame as one structure: each word on its own
+                        words = ['(*(Stk%s *)%s).w[%d]' % (m2.group(1), m2.group(2), k) for k in range(int(m2.group(1)))]
+                        t = t[:call.end()] + ', '.join([args[0].strip()] + words) + t[end - 1:]
+                elif args and len(args) >= 5:   # a cast call in SH-4 form (r4, r5-r7, the stack words): r5-r7 unused
+                    t = t[:call.end()] + ', '.join(a.strip() for a in [args[0], *args[4:]]) + t[end - 1:]
+    # Generated sprintf calls place the SH-4 stack arguments after r4-r7.
+    # Use a variadic prototype so the host ABI also promotes float arguments.
+    t, printf_declarations = re.subn(
+        r'(?m)^int sprintf\(int, int, int, int, int(?:, (?:int|float))*\);$',
+        'int sprintf(int, int, ...);', t)
+    if printf_declarations:
+        for call in reversed(list(re.finditer(r'\bsprintf\(', t))):
+            args, end = sh4abi.call_args(t, call.end() - 1)
+            if args and len(args) >= 5:
+                host_args = ', '.join(arg.strip() for arg in [args[0], *args[4:]])
+                t = t[:call.end()] + host_args + t[end - 1:]
+    t = sprintf_frame_text(t)
     # the structures of words: prelude.h's, one type for every file
     t = re.sub(r'(?m)^typedef struct \{ int w\[(\d+)\]; \} Stk\1;$', '', t)
     if re.search(r'(?m)^typedef struct \{ int w; \} Stk1;$', t):   # a hand-written one-word form
         t = re.sub(r'(?m)^typedef struct \{ int w; \} Stk1;$', '', t)
         t = re.sub(r'\b(s\d+)\.w = ', r'\1.w[0] = ', t)
+    t = shift_text(t)
     if '#pragma inline_asm' not in t:
         return t if t is not t0 else None
     # inline assembly with no host body (the library's renderer kernels and hardware access, which the port replaces at the
@@ -278,6 +501,94 @@ def _native_text(src):
         t = re.sub(r'(?m)^((?:static\s+)?[A-Za-z_][^\n{;]*\b%s\s*\([^)]*\))\s*\{.*?\n\}' % name,
                    lambda m: '%s\n{ %s }' % (m.group(1).strip(), host), t, count=1, flags=re.S)
     return ASM_PROLOGUE + t
+
+
+_IMAGE = None
+
+
+def _image_string(addr):
+    """the C string at a console address in 1ST_READ.BIN, or None"""
+    global _IMAGE
+    if _IMAGE is None:
+        path = os.path.join(ROOT, 'build', 'native', 'data', '1ST_READ.BIN')
+        _IMAGE = open(path, 'rb').read() if os.path.exists(path) else b''
+    o = addr - 0x8C010000
+    if not 0 <= o < len(_IMAGE):
+        return None
+    return _IMAGE[o:o + 256].split(b'\0')[0].decode('latin1')
+
+
+def _format_words(fmt):
+    """the argument words a printf format reads (a double takes two)"""
+    n = 0
+    for m in re.finditer(r'%[-+ #0]*(\*|\d+)?(?:\.(\*|\d+))?([hlL]?)([diouxXcsfeEgGpn%])', fmt):
+        if m.group(4) == '%':
+            continue
+        n += (m.group(1) == '*') + (m.group(2) == '*') + (2 if m.group(4) in 'feEgG' else 1)
+    return n
+
+
+def sprintf_frame_text(t):
+    """A sprintf whose format needs more words than the call passes: the lifted caller stored the format and its words in
+    its frame (stk[0] is the format: SHC passes sprintf's format and what follows on the stack) and the call lists only
+    some; on the console sprintf reads the rest from the stack. The missing words are passed from the frame, when the
+    frame's word 0 holds the same format"""
+    out, i = '', 0
+    for call in list(re.finditer(r'\bsprintf\(', t)):
+        if call.start() < i:
+            continue
+        args, end = sh4abi.call_args(t, call.end() - 1)
+        if not args or len(args) < 2:
+            continue
+        head = None
+        for head in re.finditer(r'(?m)^[A-Za-z_][^\n;]*\)\n\{', t[:call.start()]):
+            pass
+        if head is None:
+            continue
+        body = t[head.end():call.start()]
+        sm = re.search(r'(?m)^\s*int stk\[(\d+)\];', body)
+        if not sm:
+            continue
+        # the format: a literal (stored in the frame's word 0 too), or word 0 of a structure of words read from the frame
+        fm = re.fullmatch(r'\s*(?:\(int\)\()?\s*(?:port_k\()?(0x8C[0-9A-Fa-f]{6})\)?\)?\s*', args[1])
+        fs = re.fullmatch(r'\s*(?:\(int\)\()?\(*\(\*\(Stk\d+ \*\)\(\(int\)stk \+ (\d+)\)\)\.w\[0\]\)*\s*', args[1])
+        if fm:
+            lit, base = fm.group(1), 0
+        elif fs:
+            base = int(fs.group(1))
+            lm = None
+            for lm in re.finditer(r'\*\(int \*\)\(\(int\)stk \+ %d\) = (?:port_k\()?(0x8C[0-9A-Fa-f]{6})\b' % base, body, re.I):
+                pass
+            if lm is None:
+                continue
+            lit = lm.group(1)
+        else:
+            continue
+        fmt = _image_string(int(lit, 16))
+        if fmt is None:
+            continue
+        need, have = _format_words(fmt), len(args) - 2
+        if have >= need:
+            continue
+        if fm and not re.search(r'\*\(int \*\)\(\(int\)stk \+ 0\) = (?:port_k\()?%s\b' % re.escape(lit), body, re.I):
+            continue
+        words = ['*(int *)((int)stk + %d)' % (base + 4 * (k + 1)) for k in range(have, need)
+                 if base + 4 * (k + 1) < 4 * int(sm.group(1))]
+        out += t[i:end - 1] + ''.join(', (int)(%s)' % w for w in words)
+        i = end - 1
+    return out + t[i:]
+
+
+def stk_signatures(src_dir):
+    """name -> (return type, int register parameters, stack words) for the definitions whose parameters are ints in r4-r7
+    then one StkN structure (the words the caller put on the stack)"""
+    sig = {}
+    for path in sorted(glob.glob(os.path.join(src_dir, '*.c'))):
+        with open(path, errors='replace') as fh:
+            text = fh.read()
+        for m in re.finditer(r'(?m)^(int|float|void|unsigned int) (\w+)\(((?:int \w+, ){0,4})Stk(\d+) \w+\)$', text):
+            sig.setdefault(m.group(2), (m.group(1), m.group(3).count('int '), int(m.group(4))))
+    return sig
 
 
 def is_mmio(a):
@@ -469,7 +780,7 @@ def read_functions():
     for line in open(os.path.join(ROOT, 'functions.txt')):
         p = line.split()
         if len(p) == 4 and p[0] == 'F':
-            fns[p[3]] = int(p[1], 16)
+            fns[NATIVE_GAME_NAMES.get(p[3], p[3])] = int(p[1], 16)
     return fns
 
 
@@ -516,9 +827,9 @@ def program_name(root):
     and .gdi ("Crazy Taxi (Europe) (En,Ja)"), for both. Read from the .env, which the build container sees in the repo,
     not from the repo's folder (the container mounts it at /work). The runtime gets them as PORT_NAME (its messages, its
     save folder) and PORT_TITLE (its window). No GDI: the build stops and says so"""
-    gdi = None
+    gdi = os.environ.get('GDI')
     env = os.path.join(root, '.env')
-    if os.path.exists(env):
+    if not gdi and os.path.exists(env):
         for line in open(env, errors='replace'):
             m = re.match(r'\s*GDI\s*=\s*(.*?)\s*$', line)
             if m:
@@ -696,9 +1007,27 @@ def main():
                                 for m in [re.match(r'port_entry_([0-9a-f]{8})$', n)] if m and int(m.group(1), 16) not in listed])
         for i, (addr, n) in enumerate(table):
             f.write('extern char port_fn_%d[] __asm__("%s");\n' % (i, n))
+        # A function that takes its stack words as one StkN structure by value gets them in host registers packed two to one:
+        # every call through the table (the interpreter's host_call, a C call through a raw pointer) passes them as separate
+        # words after r4-r7. The table points such a function at an adapter that takes the flat words and packs the structure
+        stk_sig = stk_signatures(os.path.join(OUT, 'src'))
+        adapted = set()
+        for i, (addr, n) in enumerate(table):
+            if n not in stk_sig or n in interp_fns:
+                continue
+            ret, nregs, words = stk_sig[n]
+            regs = ['a%d' % k for k in range(4)]
+            flat = ', '.join(['int %s' % r for r in regs] + ['int s%d' % k for k in range(words)])
+            f.write('struct port_stk_%d { int w[%d]; };\n' % (i, words))
+            f.write('%s port_real_%d(%s) __asm__("%s");\n' % (ret, i, ', '.join(['int'] * nregs + ['struct port_stk_%d' % i]), n))
+            f.write('static %s port_adapt_%d(%s) { struct port_stk_%d s = {{%s}}; %sport_real_%d(%s); }\n'
+                    % (ret, i, flat, i, ', '.join('s%d' % k for k in range(words)), '' if ret == 'void' else 'return ',
+                       i, ', '.join(regs[:nregs] + ['s'])))
+            adapted.add(i)
         f.write('\nconst struct port_entry port_table[] = {\n')
         for i, (addr, n) in enumerate(table):
-            f.write('    {0x%08XU, (void *)port_fn_%d, "%s", %d},\n' % (addr, i, n, 1 if n in interp_fns else 0))
+            f.write('    {0x%08XU, (void *)%s_%d, "%s", %d},\n' % (addr, 'port_adapt' if i in adapted else 'port_fn', i, n,
+                                                              1 if n in interp_fns else 0))
         f.write('};\nconst unsigned port_table_size = %d;\n' % len(table))
     with open(os.path.join(OUT, 'census.txt'), 'w') as f:
         f.write('stubbed console functions (%d):\n' % len(stub_fns))
@@ -719,7 +1048,13 @@ def main():
     # a game function the runtime wraps (it defines __wrap_<name>): the game's calls go to the wrapper, which reaches the game's
     # own definition as __real_<name> (nlPerspective: the picture's shape, PORT_WIDESCREEN)
     wraps = sorted({n[len('__wrap_'):] for o in hobjs for n in nm(o)[0] if n.startswith('__wrap_')})
-    r = subprocess.run([CC, '-no-pie', '-g', '-Wl,-Ttext-segment=0x60000000'] + ['-Wl,--wrap=' + n for n in wraps] +
+    # Keep game va_list entry points available across game objects without exporting
+    # them to SDL, OpenGL drivers, or other host libraries using the host ABI.
+    exports = os.path.join(OUT, 'exports.map')
+    with open(exports, 'w') as f:
+        f.write('{ local: ' + '; '.join(sorted(ARG_LIST)) + '; };\n')
+    r = subprocess.run([CC, '-no-pie', '-g', '-Wl,-Ttext-segment=0x60000000', '-Wl,--version-script=' + exports] +
+                       ['-Wl,--wrap=' + n for n in wraps] +
                        ['-o', exe, '@' + rsp, '-lSDL3', '-lGL', '-lm'],
                        capture_output=True, text=True)
     if r.returncode:

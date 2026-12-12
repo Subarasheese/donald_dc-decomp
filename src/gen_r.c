@@ -125,7 +125,7 @@ int FUN_8c076440(void);
 int FUN_8c079796(int, int, int, int, int);
 int FUN_8c07ae48(int);
 int FUN_8c080b60(int);
-int FUN_8c083b80(int, int);
+int fn_SetActorPositionAndSector(int, int);
 int FUN_8c083bc0(int, int, int);
 float FUN_8c08419c(float);
 int FUN_8c085654(int, int, int);
@@ -1685,8 +1685,8 @@ int mpdrv_dpf(int a4, int a5, int a6, int a7, int a8, int a9, int a10)
         if ((0x3 & (((int)stk + 4) + 0xC)) != 0) {
             t2 = (((int)stk + 4) + 0x10);
         }
-        t5 = *(int *)0x8C12009C;
         t10 = (vsprintf(0x8C3652B0, a8, t2));
+        t5 = *(int *)0x8C12009C;
         if (t5 != 0) {
             t10 = ((int (*)(int, int, int, int, int, int, int, int, int, int, int))(t5))(0x8C3652B0, a5, a6, a7, *(int *)((int)stk + 4), *(int *)((int)stk + 4 + 4), *(int *)((int)stk + 4 + 8), *(int *)((int)stk + 4 + 12), *(int *)((int)stk + 4 + 16), *(int *)((int)stk + 4 + 20), *(int *)((int)stk + 4 + 24));
         }
@@ -1869,7 +1869,7 @@ int FUN_8c0ae020(int a4)
 
     t1 = (((struct o60_int *)((*(int *)((a4 + 0x8)))))->v);
     if (t1 == 2) {
-        FUN_8c083b80((*(int *)((a4 + 0x1C))), ((*(int *)((a4 + 0x8))) + 0x1C));
+        fn_SetActorPositionAndSector((*(int *)((a4 + 0x1C))), ((*(int *)((a4 + 0x8))) + 0x1C));
         FUN_8c083bc0((*(int *)((a4 + 0x1C))), (0xA0 + a4), (0xB8 + a4));
         FUN_8c07042a((a4 + 0x20), ((*(int *)((a4 + 0x8))) + 0x1C));
         return FUN_8c0ae6a0(a4, ((*(int *)((a4 + 0x8))) + 0x1C));

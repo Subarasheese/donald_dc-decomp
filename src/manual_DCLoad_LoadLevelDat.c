@@ -1,4 +1,5 @@
 typedef struct { int w[3]; } Stk3;
+typedef struct { int w[4]; } Stk4;
 struct o0_int { int v; };
 struct o0_uint { unsigned int v; };
 struct o18_uint { char p[0x18]; unsigned int v; };
@@ -28,7 +29,7 @@ int DCLoad_LoadLevelDat(int a4, int a5, int a6)
     *(int *)((int)stk + 8) = a4;
     *(int *)((int)stk + 4) = 0x8C0C0638;
     *(int *)((int)stk + 0) = 0x8C0C0698;
-    sprintf(0x8C300A6C, *(Stk3 *)((int)stk + 0));
+    ((int (*)(int, Stk4))(sprintf))(0x8C300A6C, *(Stk4 *)((int)stk + 0));     /* "%s\\%s\\%s.TEX": the format and three words */
     t3 = FUN_8c01673e((0x100 + ((int)stk + 36)), ((int)stk + 36), a5);
     t9 = 0xFFFFFFFF;
     if (t3 == 0) {

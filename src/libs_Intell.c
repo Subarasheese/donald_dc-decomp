@@ -49,18 +49,18 @@ int fn_p_stIntelligenceEvalTreeEngine(int a4, int a5, int a6)
         t6 = fn_ucGetActionReturn(a6, t0, t5);
         if (((0x10 & (unsigned char)t6) != 16) && ((0x8 & (unsigned char)t6) != 8)) {
             if ((0x4 & (unsigned char)t6) == 4) {
-                fn_vUnuseCurrentActionTableEntry((*(int *)0x8C2DD1D4));
+                fn_vUnuseCurrentActionTableEntry((*(int *)0x8C17538C));
             }
-            t11 = *(int *)0x8C2DD1D4;
+            t11 = *(int *)0x8C17538C;
             if ((0x1 & (unsigned char)t6) == 1) {
-                fn_vUnuseAllRulesWhichHaveGreaterNumRule(t11, (*(signed char *)0x8C2DD1D8));
+                fn_vUnuseAllRulesWhichHaveGreaterNumRule(t11, (*(signed char *)0x8C175390));
                 *(unsigned int *)((a6 + 0x0)) = (unsigned char)t6;
             } else {
                 if ((unsigned char)(*(signed char *)((t0 + 0xB))) == 8) {
                     *(unsigned int *)((a6 + 0x0)) = 0x10;
                 } else {
                     if ((0x2 & (unsigned char)t6) != 2) {
-                        if ((*(signed char *)0x8C0C7C88) != 0) {
+                        if ((*(signed char *)0x8C0CDD00) != 0) {
                             *(unsigned int *)((t11 + 0x4)) = t0;
                         }
                         continue;
@@ -94,9 +94,9 @@ int fn_ucIntelligenceRulesEngine(int a4, int a5)
     register int t14;
 
     *(unsigned int *)(((int)stk + 8)) = a4;
-    (((struct o0_uint *)0x8C2DD1D4)->v) = a5;
+    (((struct o0_uint *)0x8C17538C)->v) = a5;
     for (;;) {
-        *(unsigned char *)0x8C0C7C88 = 0x0;
+        *(unsigned char *)0x8C0CDD00 = 0x0;
         t0 = *(int *)((a5 + 0x8));
         t1 = *(signed char *)((t0 + 0xC));
         *(unsigned char *)(((int)stk + 12)) = (*(signed char *)(((*(int *)((a5 + 0x10))) + 0x4)));
@@ -106,8 +106,8 @@ int fn_ucIntelligenceRulesEngine(int a4, int a5)
         if ((int)(signed char)(t1 - 1) >= 0) {
             t6 = 0x1;
             for (;;) {
-                (((struct o4_uchar *)0x8C2DD1D4)->v) = t6;
-                t8 = fn_ucIsRuleInActionTable(a5, (*(signed char *)0x8C2DD1D8));
+                (((struct o4_uchar *)0x8C17538C)->v) = t6;
+                t8 = fn_ucIsRuleInActionTable(a5, (*(signed char *)0x8C175390));
                 if ((int)(unsigned char)t8 < (int)(unsigned char)(*(signed char *)(((int)stk + 12)))) {
                     t14 = (fn_p_stGetTableAction(a5, t8));
                 } else {
@@ -119,7 +119,7 @@ int fn_ucIntelligenceRulesEngine(int a4, int a5)
                     break;
                 }
                 if ((0x8 & (unsigned char)t18) == 8) {
-                    (((struct o5_uchar *)0x8C2DD1D4)->v) = 0x0;
+                    (((struct o5_uchar *)0x8C17538C)->v) = 0x0;
                     t6 = 0x1;
                     t19 = *(int *)((a5 + 0x8));
                     t20 = *(signed char *)((t19 + 0xC));
@@ -160,13 +160,13 @@ int fn_ucIntelligenceScheduleEngine(int a4, int a5)
     register int t18;
 
     *(unsigned int *)(((int)stk + 0)) = a4;
-    (((struct o0_uint *)0x8C2DD1D4)->v) = a5;
-    *(unsigned char *)0x8C0C7C88 = 0x1;
+    (((struct o0_uint *)0x8C17538C)->v) = a5;
+    *(unsigned char *)0x8C0CDD00 = 0x1;
     t6 = *(int *)((a5 + 0x4));
     t21 = 0x10;
     if (t6 == 0) {
     } else {
-        (((struct o4_uchar *)0x8C2DD1D4)->v) = 0x0;
+        (((struct o4_uchar *)0x8C17538C)->v) = 0x0;
         t1 = fn_ucIsRuleInActionTable(a5, 0x0);
         if ((int)(unsigned char)t1 < (int)(unsigned char)(*(signed char *)(((*(int *)((a5 + 0x10))) + 0x4)))) {
             t6 = (fn_p_stGetTableAction(a5, t1));
@@ -209,18 +209,18 @@ int fn_bIntelligenceEngine(int a4, int a5)
 
     t0 = 0x0;
     for (;;) {
-        *(unsigned char *)0x8C2DD1D9 = 0x0;
+        *(unsigned char *)0x8C175391 = 0x0;
         t1 = fn_ucIntelligenceRulesEngine(a4, a5);
         t9 = t1;
         if (((unsigned char)t1 & 0x8) != 8) {
-            if ((((unsigned char)t1 & 0x1) != 1) && (t3 = *(signed char *)0x8C2DD1D9, t3 == 0)) {
+            if ((((unsigned char)t1 & 0x1) != 1) && (t3 = *(signed char *)0x8C175391, t3 == 0)) {
                 t9 = (fn_ucIntelligenceScheduleEngine(a4, a5));
             } else {
                 fn_vComputeScheduleInterrupt(a5);
                 t9 = t1;
             }
         }
-        t0 = (t0 | (*(signed char *)0x8C2DD1D9));
+        t0 = (t0 | (*(signed char *)0x8C175391));
         if ((((unsigned char)t9 & 0x8) == 8) && ((0x1 & (unsigned char)t9) != 1)) continue;
         break;
     }

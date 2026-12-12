@@ -206,6 +206,7 @@ float FUN_8c0360f6(void);
 int FUN_8c043860(int a4, int a5);
 int FUN_8c043a80(int a4, int a5);
 int FUN_8c04cfa4(int a4, int a5);
+int FUN_8c040660(int a4, int a5);
 int FUN_8c058a76(int a4, int a5, int a6, int a7);
 int FUN_8c061c00(void);
 void FUN_8c064894(int a4);
@@ -467,7 +468,7 @@ int FUN_8c058a76(int a4, int a5, int a6, int a7)
     }
     FUN_8c0153d8((((int)stk + 0) + 0x14), a5, a6, a7);
     FUN_8c014eaa((((int)stk + 0) + 0x8), (((int)stk + 0) + 0x14), ((*(int *)(((*(int *)(((int)stk + 0))) + 0x24))) + 0x58), 0x0, *(int *)((int)stk + 0), *(int *)((int)stk + 0 + 4), *(int *)((int)stk + 0 + 8), *(int *)((int)stk + 0 + 12), *(int *)((int)stk + 0 + 16), *(int *)((int)stk + 0 + 20), *(int *)((int)stk + 0 + 24));
-    return (FUN_8c0794a0((((int)stk + 0) + 0x8), (*(int *)(((int)stk + 4)))));
+    return (FUN_8c040660((((int)stk + 0) + 0x8), (*(int *)(((int)stk + 4)))));
 }
 
 
